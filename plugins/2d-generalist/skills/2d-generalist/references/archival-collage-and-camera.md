@@ -155,14 +155,15 @@ size a strike or a highlight. Do not estimate it from the character count.
 
 ### C. Camera
 
-Measure the reference with `watch-video` (`references/measure-camera.md`). Four Vox history videos gave:
+Measure the reference with `watch-video` (`references/measure-camera.md`). Seven Vox history videos gave:
 
 - Moves last 1.0 to 3.7 s (median per video). Speed peaks at 0.29 to 0.47 of the move, near
   `cubic-bezier(0.5, 0, 0.35, 1)`. Linear moves are rare.
-- 28 to 62 % of marks and print moves happen while the camera moves, and only 7 to 11 % in still holds. Start a
+- 28 to 62 % of marks and print moves happen while the camera moves, and only 0 to 11 % in still holds. Start a
   move with the mark it follows (the pen line, the print that slides in) and let it land after the mark.
-- Holds are mostly still in two videos and mostly drifting in the other two, at about 0.004 frame widths per
-  second. If the user calls a still hold frozen, drift.
+- Holds are mostly still in two videos and mostly drifting in five, at 0.004 to 0.016 frame widths per second
+  with zoom counted as its relative change. If the user calls a still hold frozen, drift at 0.004 to 0.006 in
+  total. Our first render drifted at about 0.014 and the measured cut had no holds at all.
 
 Build each shot camera as a slow drift for the whole shot plus eased moves added on top. Each move adds its own
 change scaled by its own ease, so moves can overlap and the speed never jumps. Blend zoom in log space. Presets per
@@ -170,9 +171,9 @@ footage type:
 
 | Footage | Move length | Ease | Drift | Zoom drift |
 | --- | --- | --- | --- | --- |
-| Chart or map | 2.2 s | `cubic-bezier(0.5, 0, 0.3, 1)` | 0.004 fw/s | 0.5 %/s |
-| Photo | 1.6 s | `cubic-bezier(0.5, 0, 0.3, 1)` | 0.004 fw/s | 1.0 %/s push |
-| Document or memo | 1.1 s | `cubic-bezier(0.45, 0, 0.35, 1)` | 0.003 fw/s | 0.35 %/s |
+| Chart or map | 2.2 s | `cubic-bezier(0.5, 0, 0.3, 1)` | 0.002 fw/s | 0.25 %/s |
+| Photo | 1.6 s | `cubic-bezier(0.5, 0, 0.3, 1)` | 0.002 fw/s | 0.35 %/s push |
+| Document or memo | 1.1 s | `cubic-bezier(0.45, 0, 0.35, 1)` | 0.0015 fw/s | 0.2 %/s |
 
 Never upscale a scan: at the deepest zoom, keep one screen pixel per source pixel or less. When a push goes into a
 small part of a big chart (an island on an ocean chart), bake that part again from the full-size scan as its own

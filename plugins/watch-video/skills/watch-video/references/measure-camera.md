@@ -41,19 +41,20 @@ on a cut while still speeding up (transitions). Then it reports, per video and n
 - zoom-led and pan-led moves: median length with the 25th and 75th percentile, zoom and pan, where the speed peaks,
   and the `cubic-bezier(x1, 0, x2, 1)` with the same peak, ready to paste into CSS or Remotion `Easing.bezier`.
 
-Measured on four Vox history videos (2026-12):
+Measured on seven Vox history videos (2026-12). Five are collage-led (many marks); two are footage-led and have
+few clean moves, so their move numbers are left out:
 
-| Measure | Range across the four videos |
+| Measure | Range across the videos |
 | --- | --- |
 | Clean move length, median | 1.0 to 3.7 s (zoom-led 1.0 to 2.6 s, pan-led 1.4 to 3.7 s) |
-| Speed peak | 0.29 to 0.47 of the move, fitted beziers near `(0.5, 0, 0.35, 1)` |
-| Holds | two styles: mostly still (45 of 51, 99 of 125) or mostly drifting (125 of 148, 98 of 161) |
-| Drift when drifting | 0.004 frame widths per second in three videos, 0.012 in one |
-| Marks during camera moves | 28 to 62 % of element events. Only 7 to 11 % fall in still holds |
+| Speed peak | 0.29 to 0.47 of the move, fitted beziers near `(0.45 to 0.55, 0, 0.3 to 0.4, 1)` |
+| Holds | mostly still in two videos (45 of 51, 99 of 125), mostly drifting in five |
+| Drift when drifting | 0.004 to 0.016 frame widths per second, zoom counted as its relative change |
+| Marks during camera moves | 28 to 62 % of element events. Only 0 to 11 % fall in still holds |
 
 So the camera keeps moving while the pen draws: start a move with the mark it follows, do not park the camera
-and then draw. A video can hold still for seconds. If the user calls still holds frozen, drift at about
-0.004 frame widths per second instead.
+and then draw. A video can hold still for seconds. If the user calls still holds frozen, drift at 0.004 to
+0.006 frame widths per second in total. Faster drift and `measure_motion.py` reads the whole shot as one move.
 
 ## 3. Check your own render
 
