@@ -42,10 +42,13 @@ PRIVATE_PATTERNS = [
     (re.compile(r"/home/(?!runner\b|user\b)[a-z][\w.-]*/"), "a Linux home folder; use {{WORK_DIR}} or {{SKILL_DIR}}"),
     (re.compile(r"[A-Za-z]:\\\\?Users\\\\?(?!Public\b)[A-Za-z]"), "a Windows home folder; use {{WORK_DIR}} or {{SKILL_DIR}}"),
     # ~/.agents/skills/ is the standard Codex skill folder, so only the other ~/.agents folders count as personal.
-    (re.compile(r"~/\.agents/(tools|references|hooks|memory|machines)/|~/Documents/"), "a personal folder; use {{WORK_DIR}} or {{SKILL_DIR}}"),
+    (re.compile(r"~/\.agents/(tools|references|hooks|memory|machines)/|~/[D]ocuments/"), "a personal folder; use {{WORK_DIR}} or {{SKILL_DIR}}"),
     (re.compile(r"\b(sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|hf_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16})\b"), "a key or token"),
 ]
-VIETNAMESE = re.compile("[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹĂÂĐÊÔƠƯ]")
+# Letters only Vietnamese uses: a-breve, d-stroke, o-horn, u-horn and the Latin Extended Additional tone letters. Escaped
+# so this file holds no Vietnamese text itself.
+VIETNAMESE_LETTERS = [0x102, 0x103, 0x110, 0x111, 0x1A0, 0x1A1, 0x1AF, 0x1B0, *range(0x1EA0, 0x1EFA)]
+VIETNAMESE = re.compile("[" + "".join(map(chr, VIETNAMESE_LETTERS)) + "]")
 TEXT_SUFFIXES = {".md", ".py", ".mjs", ".js", ".json", ".toml", ".yaml", ".yml", ".sh", ".html", ".txt"}
 
 
