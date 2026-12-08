@@ -263,9 +263,59 @@ A map should move the story, not sit as a backdrop. Two looks work in the desk c
 
 Keep the push into the map for the one beat where the place matters most. Label only what the voice-over names.
 
+### C4. Hold boil: a still sheet stays alive
+
+A frame that holds still reads as frozen. Hand-drawn animation answers this with "boil": the line wobbles a
+little on every drawing. Give a settled sheet the same life, very lightly (the owner asked for a super-light
+wobble with a sketchy-animation feel, 2026-12-09).
+
+- Displace the whole sheet with SVG `feTurbulence` (fractalNoise, `baseFrequency` about 0.018, 2 octaves) into
+  `feDisplacementMap`, at most 1.2 px. More reads as a broken lens, and ink lines start to shimmer.
+- Step the noise seed on twos or threes (12 fps on a 30 fps cut), never every frame: drawn boil changes per
+  drawing, and a per-frame change reads as video noise.
+- Boil only when nothing else moves. Ramp it in over about 0.35 s once the camera is under about 0.35 px per frame
+  and the sheet has landed, and ramp it out before a join or an exit. Paper in motion never boils.
+- Keep the filter on the sheet at scale 0 instead of adding it when the boil starts. Adding or removing a filter
+  changes how the browser rasterizes the sheet, and that shows as a one-frame jump.
+- Never boil captions, the camera or the desk: the words must stay crisp, and a boiling desk reads as an earthquake.
+- Measured on a hold: the mean frame change rose from 0.5 to about 1.0 (0 to 255 scale) on boil steps. Vox holds
+  measured 0.2 to 1.2, so this stays inside the reference.
+
+### C5. 2.5D on an action beat
+
+An attack or any action beat gets one simple animated element, not a new scene, and the 2D camera becomes 2.5D
+(the owner, 2026-12-09).
+
+- Cut the subject (the plane, the ship) out of its print into its own layer: `scripts/cut_layer.py <print.png>
+  --layer plane --polygon "x,y ..."`. Trace the outline by hand from a gridded crop. Threshold matting failed on a
+  dark plane against smoke: it gave a ragged blob. Straight scissor facets with a cream rim read as cut paper.
+- The tool also writes the print with the hole filled. Lay the cut-out on that filled print, aligned pixel for
+  pixel, so at rest the print looks untouched.
+- Give the layer depth: it shrinks faster than the print during a pull-out (scale 1.07 to 1.0 against a 1.3 to
+  1.0 camera), drifts forward along its heading (about 3 % of the print width), climbs a little, and casts a
+  shadow on the print that grows as it rises. A small, dark shadow did not read: use an offset of about 14 to 22 px
+  at 1080 width and 0.6 opacity.
+- Keep the drift small. A long move shows the filled hole, and fills look smeared at full size.
+- Write the layer as a pure function of the cut's time, so a join and the beat draw it alike. An SVG `<image>` does
+  not hold a Remotion render the way `<Img>` does: wait for the file with `delayRender`, or early frames miss it.
+
+### C6. Sound for the collage
+
+- Every visible paper event gets its own sound at its frame: a slide lands about 0.1 s after the sheet starts
+  (where it looks settled), an unfold plays from the start of the flap, a typed line gets a typewriter slice as
+  long as the line, a pen strike gets a short pencil stroke, a highlight a marker squeak. Joins get a soft whoosh.
+- Build the cue list by script from the scene's own times (`openAt`, `typeAt`, `strikeAt`, join starts), never by
+  ear, so a retimed beat moves its sound too.
+- Attack beats: a far propeller pass and muffled, low-passed bomb blasts under the photo that lands, never a close
+  explosion over the voice. The heavier blast goes on the biggest loss, and a run of strikes gets a run of far
+  blasts that grows.
+- Repeats of one recording take the next pitch step and a different slice of long recordings. Mix with
+  design-sound `mix.py` and keep the voice first.
+
 ### D. Check
 
-- Freeze check: `ffmpeg -i cut.mp4 -vf freezedetect=n=0.0008:d=0.5 -f null -` must report no freeze.
+- Freeze check: `ffmpeg -i cut.mp4 -vf freezedetect=n=0.0008:d=0.5 -f null -` must report no freeze. The hold
+  boil (C4) hides freezes from this check: run it on a render with the boil off, or check holds by eye.
 - Camera check: run `measure_motion.py` and `style_profile.py` on your own render and compare move lengths and
   speed peaks with the reference profile. Add `--max-run 3` to fail when more than three camera moves in a row
   share one gesture. The gesture metric does not see repeated element entrances: list each beat's entrance and

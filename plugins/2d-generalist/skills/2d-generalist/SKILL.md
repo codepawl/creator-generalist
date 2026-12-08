@@ -68,5 +68,6 @@ Craft skills for single steps: `draw-and-paint-art` (drawing, figures, painting 
 
 - Toolchain audit: [`scripts/check_vox_toolchain.py`](scripts/check_vox_toolchain.py)
 - Texture SVG and palette generator (dot grid, cross grid, diagonal hatch, paper grain, palettes JSON): [`scripts/generate_vox_assets.py`](scripts/generate_vox_assets.py)
+- Cut a subject out of a print for a 2.5D layer, hole filled: [`scripts/cut_layer.py`](scripts/cut_layer.py)
 - Recipe validator: [`scripts/validate_vox_recipe.py`](scripts/validate_vox_recipe.py)
 - Unit tests: [`scripts/test_vox_skill.py`](scripts/test_vox_skill.py)
