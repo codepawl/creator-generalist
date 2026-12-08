@@ -173,7 +173,12 @@ Stylised options, not seen in Vox, that a user asked for. Use each one at most o
 - Unfold: the sheet arrives folded on a horizontal crease. The lower half lies flat and the upper half swings over
   on its hinge, showing the plain paper back first. Put `perspective()` inside the flap's own transform (an
   ancestor's `rotate` flattens `preserve-3d`), hide back faces, and shade the flap by `sin` of its angle. Start
-  0.3 s after the slide lands, 0.8 s, slow start and soft landing, no bounce.
+  0.3 s after the slide lands, 0.8 s, slow start and soft landing, no bounce. A sheet that was folded keeps its
+  crease for the rest of the shot (a user asked for it: a fold with no crease looks fake). Draw it on both halves
+  while they move: a thin valley line that wanders a little (slow sines plus seeded jitter, never ruled), a pale
+  lit lip just under it, soft shading on each half toward the valley, and short darker nicks where the fibres are
+  crushed at the two ends. Shade in warm brown (about `#5a3d1e`, multiply), not black, for a warm handmade feel.
+  The crease is sharpest as the sheet opens and relaxes by about a third over the next 1.2 s.
 - Torn join: two halves cut by `clip-path` polygons along one tear line come together from both sides, 0.75 s.
   Draw the tear as a few slow sine waves plus small seeded fibre steps (a regular zigzag looks like a saw). Show
   the paper's pale core as a thin polyline on the tear only, clipped to the sheet. A `drop-shadow` outline on
