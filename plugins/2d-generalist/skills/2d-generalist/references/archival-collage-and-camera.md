@@ -176,7 +176,8 @@ Stylised options, not seen in Vox, that a user asked for. Use each one at most o
   0.3 s after the slide lands, 0.8 s, slow start and soft landing, no bounce. A sheet that was folded keeps its
   crease for the rest of the shot (a user asked for it: a fold with no crease looks fake). Draw it on both halves
   while they move: a thin valley line that wanders a little (slow sines plus seeded jitter, never ruled), a pale
-  lit lip just under it, soft shading on each half toward the valley, and short darker nicks where the fibres are
+  lit lip just under it, soft shading on each half toward the valley (every edge of the shading band fades to 0,
+  or the band shows as a second hard strip), and short darker nicks where the fibres are
   crushed at the two ends. Shade in warm brown (about `#5a3d1e`, multiply), not black, for a warm handmade feel.
   The crease is sharpest as the sheet opens and relaxes by about a third over the next 1.2 s.
 - Torn join: two halves cut by `clip-path` polygons along one tear line come together from both sides, 0.75 s.
