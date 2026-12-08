@@ -173,9 +173,10 @@ Stylised options, not seen in Vox, that a user asked for. Use each one at most o
 - Unfold: the sheet arrives folded on a horizontal crease. The lower half lies flat and the upper half swings over
   on its hinge, showing the plain paper back first. Put `perspective()` inside the flap's own transform (an
   ancestor's `rotate` flattens `preserve-3d`), hide back faces, and shade the flap by `sin` of its angle. Start
-  0.3 s after the slide lands, 0.8 s, slow start and soft landing, no bounce. A sheet that was folded keeps its
-  crease for the rest of the shot (a user asked for it: a fold with no crease looks fake). Fade it in over 0.3 s
-  as the flap lands. Drawn while the halves still move, the line splits into dashes at the hinge. Draw:
+  0.3 s after the slide lands, 0.8 s, slow start and soft landing, no bounce. A folded sheet carries its crease
+  from the first frame, while it is still folded, and keeps it for the rest of the shot. A crease that appears as
+  the flap lands, or a dark one, reads as fake (a user said so twice). Keep it faint: about half strength, so it
+  reads only up close. Put the line just below the hinge, or it splits into dashes while the flap turns. Draw:
   - a valley line about 0.2 % of the sheet width thick that drifts 2 to 4 px irregularly (random heights at about
     ten knots joined smoothly, plus fine jitter). A line on slow sines reads as ruled at full frame,
   - a pale lit lip just under it in its own layer without `multiply`, because a light stroke under multiply
@@ -184,9 +185,10 @@ Stylised options, not seen in Vox, that a user asked for. Use each one at most o
     second hard strip,
   - a stroke gradient along the line that is darkest near the ends, where the fibres are crushed, and fades out just
     inside the paper edge, so no stub sticks past the sheet.
-  Shade in warm brown (about `#5a3d1e`), not black, for a warm handmade feel. The crease is sharpest right after it
-  lands and relaxes by about a third over the next 1.2 s.
-- Torn join: two halves cut by `clip-path` polygons along one tear line come together from both sides, 0.75 s.
+  Shade in warm brown (about `#5a3d1e`), not black, for a warm handmade feel. The crease relaxes by about a fifth
+  over the 1.2 s after the flap lands.
+- Torn join (avoid): two halves cut by `clip-path` polygons along one tear line come together from both sides,
+  0.75 s. A user said two torn halves that meet read as fake. Do not use it as an entrance.
   Draw the tear as a few slow sine waves plus small seeded fibre steps (a regular zigzag looks like a saw). Show
   the paper's pale core as a thin polyline on the tear only, clipped to the sheet. A `drop-shadow` outline on
   the whole shape gives a white halo.
@@ -194,6 +196,11 @@ Stylised options, not seen in Vox, that a user asked for. Use each one at most o
 
 Every motion is a pure function of time. Never leave a blank sheet on screen during a transition: start typing as
 the memo lands, and place the first print of a beat before a cover or pan brings it in.
+
+No paper appears or vanishes in one frame, ever: every sheet moves, slides or is covered in and out. A user
+called a neighbour sheet that vanished suddenly a glitch. The usual cause is the end of a join, when the join
+layer is swapped for the plain beat: anything that differs between the two (a mirrored desk, a print that
+overflowed the frame, a sheet that only the join drew) jumps. The jump check in D catches it.
 
 ### C. Camera
 
@@ -231,13 +238,16 @@ print and lay it over the chart as the camera arrives (look C).
 Vary the join too, and never use the same join twice in a row:
 
 - Cut: on a hard beat in the voice-over.
-- Lift: the old beat's prints are swept off to an upper corner with a growing shadow while the next beat already
-  lies on the desk, 0.9 s.
+- Lift: the old beat is swept off to an upper corner with a growing shadow while the next beat already lies on
+  the desk, 0.9 s. Lift the whole old sheet with its desk, not only its prints, or the next beat's prints pop
+  into the gaps between them.
 - Cover: the next beat slides up over the old one as a whole sheet, 0.65 s. A dark desk over a dark desk does not
   read, so dim the old beat to about 55 % and give the new sheet a strong shadow along its top edge. The new
   sheet must already carry its first print.
 - Pan across the desk: the camera travels one frame width. Move a desk twice as wide (the desk plus a mirrored
-  copy) together with both beats, so the grain moves with the prints, 1.2 s.
+  copy) together with both beats, so the grain moves with the prints, 1.2 s. The beat a pan brings in keeps the
+  mirrored desk until its own end, or the grain flips when the join ends. Clip the old beat at its edge that faces
+  the new one, so a zoomed print that overflowed its frame does not vanish when the join ends.
 
 ### C3. Maps
 
@@ -260,6 +270,11 @@ Keep the push into the map for the one beat where the place matters most. Label 
   speed peaks with the reference profile. Add `--max-run 3` to fail when more than three camera moves in a row
   share one gesture. The gesture metric does not see repeated element entrances: list each beat's entrance and
   join and check that no two neighbours match.
+- Jump check: `watch-video/scripts/pop_check.py cut.mp4 --cuts <hard cut times>` must report nothing. Render the
+  checked cut with `--concurrency=1`: parallel tabs gave black and stale frames on this heavy page. If a jump is
+  still reported, render stills around it. Stills that change smoothly mean a renderer fault. A jump in the stills
+  is a paper that appears or vanishes: fix it in the scene. Two causes seen: a lift whose sheet still showed a
+  corner when the join ended, and SVG gradient ids repeated in two copies of one sheet (use `useId`).
 - Render frame strips around every entrance and join (stills at 0.1 s steps), because single stills cannot show
   a stutter or a blank sheet mid-transition.
 - Read the chart labels you mark from a gridded copy before you place a ring or a highlight, and mark only what

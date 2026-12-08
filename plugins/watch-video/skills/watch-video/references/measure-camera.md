@@ -1,13 +1,13 @@
 # Measure a video's camera style
 
 Use this when a remake must move like a reference channel: how long a camera move lasts, where its speed peaks,
-whether holds are still or drift, and whether the camera moves while marks are drawn. Two scripts, no OpenCV.
+whether holds are still or drift, and whether the camera moves while marks are drawn. Three scripts, no OpenCV.
 
 ## Reading map
 
 - Measure one video: section 1.
 - Turn several measured videos into camera presets: section 2.
-- Check your own render against the reference: section 3.
+- Check your own render against the reference, and for one-frame glitches and pops: section 3.
 - What the numbers can and cannot tell: section 4.
 
 ## 1. Measure one video
@@ -71,6 +71,23 @@ Add `--max-run N` to `style_profile.py` to exit 1 when a video has more than N c
 gesture. Scale N to length: 3 for a one-minute Short. The metric counts camera moves only. It does not see that
 every print enters the same way or that every beat joins the same way, which also reads as repetitive: list each
 beat's entrance and join by hand.
+
+Then check for one-frame jumps, which no camera number shows:
+
+```text
+uv run --no-project --with numpy python -I {{SKILL_DIR}}/scripts/pop_check.py <video> [--cuts 5.4,12.4] [--from s --to s]
+```
+
+- GLITCH: one frame differs from both neighbours, which match each other. It is a torn or black frame from the
+  renderer, and a still of the same frame usually comes out clean.
+- POP: one change well above the calmer side around it and above both neighbouring changes, which stays. Something
+  appeared or vanished in one frame. List planned hard cuts with `--cuts`.
+- Before you change the scene, render stills of the frames around each report and compare their changes. Stills
+  that change smoothly mean the renderer is at fault, not the scene. A heavy page (3D flaps, full-frame
+  `drop-shadow`, large clip layers) rendered by parallel Chrome tabs gives black frames, and stale frames that
+  show as two pops two frames apart. In one Remotion test, `--concurrency=4` and `2` both gave them and
+  `--concurrency=1` gave none: render the checked cut with `--concurrency=1`.
+- It exits 1 when it finds anything. An eased move that starts from rest ramps up over frames and is not reported.
 
 ## 4. Limits
 
