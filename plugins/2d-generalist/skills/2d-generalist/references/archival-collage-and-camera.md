@@ -10,6 +10,7 @@
 - [4. Vintage 3D Slide Projector and Film Dust (#14)](#4-vintage-3d-slide-projector-and-film-dust-14)
 - [5. Ink Smoke Transitions, Film Burn and Custom Brush Strokes (#41, #42, #49)](#5-ink-smoke-transitions-film-burn-and-custom-brush-strokes-41-42-49)
 - [6. The Master Vox Finishing Stack](#6-the-master-vox-finishing-stack)
+- [7. Desk Collage and Its Camera, Measured (Vox History Videos, 2026-12)](#7-desk-collage-and-its-camera-measured-vox-history-videos-2026-12)
 <!-- skill-navigation:end -->
 
 > **Measured against real Vox, 2026-11-09:** 2.5D parallax (§3) is confirmed: keystoned planes, background defocus,
@@ -118,3 +119,70 @@ Whether you build in **Remotion + Three.js**, **DaVinci Resolve Fusion** or **Bl
 | **Pass 4** | **Vignette & S-Curve Grade** (#36, #41, #48) | Darken the 4 corners slightly (`Vignette`) + a gentle S-shaped `Curves`. Work at **16-bit per channel** (#36) if there is a gradient background (`Gradient Ramp`), to prevent banding. |
 | **Pass 5** | **Static / Low-Speed Film Grain** (#27, #29, #39, #62) | Small film grain (`Intensity: 0.8 to 1.6`, `Animation Speed: 0` for still paper or `0.5` for archive film). Never leave the grain jumping wildly at the default speed. |
 | **Pass 6** | **Posterize Time (`12 fps`)** (#01, #34, #39, #62) | Bring the rhythm of the graphics, collage and texture layers to `8 to 12 fps` (the 16mm editing standard). Keep the large camera pan/zoom moves smooth. |
+
+---
+
+## 7. Desk Collage and Its Camera, Measured (Vox History Videos, 2026-12)
+
+The Vox history videos that tell a story from archive material use a desk collage, not a modern flat theme. A
+user called the flat theme with chips and glow "AI slop" and asked for this look instead. Torn paper is part of
+this look, so the 2026-11-09 note above does not apply here.
+
+### A. The look
+
+- A near-black desk (about `#141416`) with a soft vignette and fine grain. The desk is the only background.
+- Real archival prints: a scan on an aged paper border (about 3.5 % of the long side), a torn, deckled edge, and a
+  soft contact shadow baked into the PNG. Desaturate photos about 75 % toward a warm grey. Keep charts in colour.
+- Marks in two inks only: a red pen (about `#c0272d`, multiply, two passes for an uneven edge, slight wobble from
+  seeded sines, never random per frame) and a yellow highlighter (about `#f1e23a`, multiply, uneven edges).
+- Text is typed on a paper slip in a typewriter face, or set in a serif. No UI chips, glow, duotone or gradients.
+- Look A puts prints on the desk under one camera. Look C lays a second print over the first, sliding in from a
+  side. Use A for the beat and C as the insert that names a ship, a place or a person.
+
+### B. Element motion
+
+| Element | Curve and length |
+| --- | --- |
+| Print put down | `cubic-bezier(0.2, 0.9, 0.25, 1)`, 0.55 s, settling from a 4 degree turn |
+| Print lifted away | `cubic-bezier(0.5, 0, 0.75, 0)`, 0.4 s, leaving to a side. A curve whose y stays below 1 at x = 1 makes the print jump at the end |
+| Pen stroke | `cubic-bezier(0.45, 0.05, 0.25, 1)`. A strike-through lasts 0.18 s plus 1 s per 2600 px of line |
+| Pen ring | 1.22 turns, so the end overshoots the start like a hand, 0.5 s |
+| Highlighter | linear wipe, 0.5 s, then held |
+| Typing | 18 characters a second |
+
+A typewriter face is often proportional. Measure the typed width in the browser (`canvas.measureText`) before you
+size a strike or a highlight. Do not estimate it from the character count.
+
+### C. Camera
+
+Measure the reference with `watch-video` (`references/measure-camera.md`). Four Vox history videos gave:
+
+- Moves last 1.0 to 3.7 s (median per video). Speed peaks at 0.29 to 0.47 of the move, near
+  `cubic-bezier(0.5, 0, 0.35, 1)`. Linear moves are rare.
+- 28 to 62 % of marks and print moves happen while the camera moves, and only 7 to 11 % in still holds. Start a
+  move with the mark it follows (the pen line, the print that slides in) and let it land after the mark.
+- Holds are mostly still in two videos and mostly drifting in the other two, at about 0.004 frame widths per
+  second. If the user calls a still hold frozen, drift.
+
+Build each shot camera as a slow drift for the whole shot plus eased moves added on top. Each move adds its own
+change scaled by its own ease, so moves can overlap and the speed never jumps. Blend zoom in log space. Presets per
+footage type:
+
+| Footage | Move length | Ease | Drift | Zoom drift |
+| --- | --- | --- | --- | --- |
+| Chart or map | 2.2 s | `cubic-bezier(0.5, 0, 0.3, 1)` | 0.004 fw/s | 0.5 %/s |
+| Photo | 1.6 s | `cubic-bezier(0.5, 0, 0.3, 1)` | 0.004 fw/s | 1.0 %/s push |
+| Document or memo | 1.1 s | `cubic-bezier(0.45, 0, 0.35, 1)` | 0.003 fw/s | 0.35 %/s |
+
+Never upscale a scan: at the deepest zoom, keep one screen pixel per source pixel or less. When a push goes into a
+small part of a big chart (an island on an ocean chart), bake that part again from the full-size scan as its own
+print and lay it over the chart as the camera arrives (look C).
+
+### D. Check
+
+- Freeze check: `ffmpeg -i cut.mp4 -vf freezedetect=n=0.0008:d=0.5 -f null -` must report no freeze.
+- Camera check: run `measure_motion.py` and `style_profile.py` on your own render and compare move lengths and
+  speed peaks with the reference profile.
+- Read the chart labels you mark from a gridded copy before you place a ring or a highlight, and mark only what
+  the voice-over says. A chart that does not show the named things (all eight ships, the fuel tanks) is the wrong
+  chart for that mark. Use a typed list instead.
