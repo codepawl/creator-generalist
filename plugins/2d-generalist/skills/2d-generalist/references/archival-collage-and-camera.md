@@ -24,7 +24,7 @@ Use this to show that an event covered whole front pages. For example, the keywo
 1. **Remove the newspaper background.** Put the newspaper over a `Crumpled Paper Texture`. Set the newspaper to the `Multiply` blend mode. You can also use `Extract` / `LumaKeyer` and pull `White Point` down to remove the white background, so the crumpled paper grain shows through the text.
 2. **Lock the zoom centre on the keyword.** Create a `Null Object` with its centre exactly on the keyword. Parent the newspaper layers to the `Null` and animate `Scale` to zoom in on that keyword.
 3. **Cut in an accelerating rhythm (Accelerating Match-Cut Stack).**
-   - In the first part, cut the layer every `15–19 frames`. Shorten the gap to `8 -> 5 -> 3 frames` in the last part. Replace each cut with another newspaper so that **the keyword sits at the same position on every newspaper**.
+   - In the first part, cut the layer every `15 to 19 frames`. Shorten the gap to `8 -> 5 -> 3 frames` in the last part. Replace each cut with another newspaper so that **the keyword sits at the same position on every newspaper**.
    - At each newspaper change, shift or rotate the crumpled paper layer underneath a little. You can also use the expression `posterizeTime(2); wiggle(10, 600)` on an oversized paper layer. The paper grain then jumps with every newspaper.
 4. **Finish with a highlight.** On the last newspaper, run a yellow highlighter stroke (`Multiply` + `Roughen Edges` + `Trim Paths`) over the keyword. At the same time, turn on an `Adjustment Layer` with `Gaussian Blur` and an `Inverted Feathered Mask` cut around the headline. This blurs all the small text around it (#27, #29).
 
@@ -40,10 +40,10 @@ Use this to circle and magnify several details on a technical drawing or newspap
 ## 2. Collage, 3D Paper Unfold and Cut-Paper Animation (#15, #32, #43, #63)
 
 ### A. Multi-Angle Collage and Face Flicker (Vox Collage Flicker, #32)
-1. **Mix photo materials.** Collect 4–6 pictures of the same person or subject at a similar face angle but in different materials (colour photo, black and white photo, old engraving, oil painting).
+1. **Mix photo materials.** Collect 4 to 6 pictures of the same person or subject at a similar face angle but in different materials (colour photo, black and white photo, old engraving, oil painting).
 2. **Cut odd polygon masks.** Use the Pen Tool to cut the pieces as asymmetric polygons (eyes, half a face, shoulders) instead of even rectangles.
 3. **Give each piece its own wiggle rhythm.** Put the expression `wiggle(1, 15)` (with `Posterize Time`) on each cut piece. Do the same for the scribbled lines (a `Squiggly Stroke` with `Roughen Edges` at different thicknesses: `7px`, `9px`, `12px`) that run across the collage.
-4. **Make the eye and face flicker.** Cut the central photo layer into 4–5 short segments (`3–5 frames` each). Replace them with different photos, all aligned on the eye position. At the same time, the master `Null` scales gently from `85% -> 100%`.
+4. **Make the eye and face flicker.** Cut the central photo layer into 4 to 5 short segments (`3 to 5 frames` each). Replace them with different photos, all aligned on the eye position. At the same time, the master `Null` scales gently from `85% -> 100%`.
 
 ### B. 3D Paper Unfold / Pop-Up Book Effect (#43)
 Use this to make a building, character or banknote burst open like a 3D pop-up book.
@@ -60,10 +60,10 @@ Use this to make a building, character or banknote burst open like a 3D pop-up b
 
 ## 3. Turning a Still Photo into a 2.5D Parallax Scene with Depth Titles (#05, #07, #30)
 
-Use this when you have only one historical photo but need a gripping 5–8 second shot.
+Use this when you have only one historical photo but need a gripping 5 to 8 second shot.
 1. **Split 3 depth layers (Foreground / Midground / Background).**
    - Cut the foreground subject (a person, a monument) and the midground out of the background.
-   - Fill the missing background behind the subject with Inpainting / Clone Stamp. If the camera move is small, you can also scale the background up `8%–12%` and blur it slightly.
+   - Fill the missing background behind the subject with Inpainting / Clone Stamp. If the camera move is small, you can also scale the background up `8% to 12%` and blur it slightly.
 2. **Arrange the layers in Z-space and place text between them (#05, #07).**
    - Push the background far away (positive `Z` in AE, negative `Z` in Blender and Three.js). Keep the midground at `Z = 0`. Pull the foreground close to the camera.
    - Put the **large title text between the Foreground and Background layers**. The foreground subject then hides a small part of the text when the `35mm` camera moves. This gives an instant sense of 3D space.
@@ -81,7 +81,7 @@ This is one of the most typical Vox effects. Use it to flip quickly through many
    - Turn on **Camera Depth of Field** on the `35mm` lens. Lock the focus distance (`Focal Distance`) on the **plane of the photo behind the frame**. The photo or map inside stays perfectly sharp. The white border near the camera gets a soft bokeh blur at its edge.
 3. **Animate the frame push with a mechanical bounce (`X-Rotation Bounce`).**
    - When the slide frame slides up into the middle of the screen, add `X` rotation keyframes (`+12° -> -1° overshoot -> 0° settle`). It looks like a mechanical projector tray snapping into place.
-   - Inside the frame, stack and cut 6–10 maps or archive photos. Flip to the next one every `8–12 frames` (`0.3s–0.5s`) and stop on the main photo.
+   - Inside the frame, stack and cut 6 to 10 maps or archive photos. Flip to the next one every `8 to 12 frames` (`0.3s to 0.5s`) and stop on the main photo.
 4. **Projector lens optics.**
    - Put these on top: `CC Lens` (`Size ~ 300` gives a slight barrel curve at the 4 corners) + `Chromatic Aberration` (`Red: +3, Green: +2, Blue: -1`) + film dust and scratches (`Screen` / `Add`) + a warm, yellowish vintage `Lumetri` grade.
 
@@ -112,9 +112,9 @@ Whether you build in **Remotion + Three.js**, **DaVinci Resolve Fusion** or **Bl
 
 | Order (bottom to top) | Finishing pass | Standard settings |
 | --- | --- | --- |
-| **Pass 1** | **Selective Focus / 35mm Depth of Field** (#27, #34, #66) | Lock focus on the main information area. In 2D, use an `Adjustment Layer` + `Fast Box Blur (3–5px)` or `Camera Lens Blur` with a freehand `Mask` (`Inverted` + `Feather: 150–300px`). |
-| **Pass 2** | **Unsharp Mask / Tactile Crispness** (#32, #40, #48) | Raise edge sharpness slightly (`Amount: 25–45`, `Radius: 1.5–2.0`) to bring out the paper grain and ink grain. |
-| **Pass 3** | **Subtle Chromatic Aberration & Lens Distortion** (#14, #48, #64) | Split the RGB channels slightly at the frame edge (`0.5px–2.0px`) to remove the look of a perfect digital render. |
+| **Pass 1** | **Selective Focus / 35mm Depth of Field** (#27, #34, #66) | Lock focus on the main information area. In 2D, use an `Adjustment Layer` + `Fast Box Blur (3 to 5px)` or `Camera Lens Blur` with a freehand `Mask` (`Inverted` + `Feather: 150 to 300px`). |
+| **Pass 2** | **Unsharp Mask / Tactile Crispness** (#32, #40, #48) | Raise edge sharpness slightly (`Amount: 25 to 45`, `Radius: 1.5 to 2.0`) to bring out the paper grain and ink grain. |
+| **Pass 3** | **Subtle Chromatic Aberration & Lens Distortion** (#14, #48, #64) | Split the RGB channels slightly at the frame edge (`0.5px to 2.0px`) to remove the look of a perfect digital render. |
 | **Pass 4** | **Vignette & S-Curve Grade** (#36, #41, #48) | Darken the 4 corners slightly (`Vignette`) + a gentle S-shaped `Curves`. Work at **16-bit per channel** (#36) if there is a gradient background (`Gradient Ramp`), to prevent banding. |
-| **Pass 5** | **Static / Low-Speed Film Grain** (#27, #29, #39, #62) | Small film grain (`Intensity: 0.8–1.6`, `Animation Speed: 0` for still paper or `0.5` for archive film). Never leave the grain jumping wildly at the default speed. |
-| **Pass 6** | **Posterize Time (`12 fps`)** (#01, #34, #39, #62) | Bring the rhythm of the graphics, collage and texture layers to `8–12 fps` (the 16mm editing standard). Keep the large camera pan/zoom moves smooth. |
+| **Pass 5** | **Static / Low-Speed Film Grain** (#27, #29, #39, #62) | Small film grain (`Intensity: 0.8 to 1.6`, `Animation Speed: 0` for still paper or `0.5` for archive film). Never leave the grain jumping wildly at the default speed. |
+| **Pass 6** | **Posterize Time (`12 fps`)** (#01, #34, #39, #62) | Bring the rhythm of the graphics, collage and texture layers to `8 to 12 fps` (the 16mm editing standard). Keep the large camera pan/zoom moves smooth. |

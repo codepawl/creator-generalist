@@ -1,6 +1,6 @@
 # AI high-poly to a game-ready, realistic asset
 
-Reading map: 1 Generate in parts · 2 Assemble · 3 Retopo and UV · 4 Bake (script) · 5 Detail, roughness, extras · 6 Skipped.
+Reading map: 1 Generate in parts, 2 Assemble, 3 Retopo and UV, 4 Bake (script), 5 Detail, roughness, extras, 6 Skipped.
 Marks: [M] measured here on 2026-11-11, [R] reported by the source video and not tested here, [O] checked against
 the vendor's own page. Tripo steps use the Tripo Studio web app.
 

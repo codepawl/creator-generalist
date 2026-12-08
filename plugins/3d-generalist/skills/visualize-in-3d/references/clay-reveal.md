@@ -1,6 +1,6 @@
 # Clay reveal film (beauty, clay, beauty)
 
-Reading map: When · Grammar · Build it (any software) · Sound · Checks · Traps.
+Reading map: When, Grammar, Build it (any software), Sound, Checks, Traps.
 Learned 2026-11-07 from a Blender + Claude station film (Tripo for a few props, everything else modelled by script,
 procedural shaders, AI foley). The flow works in any 3D tool and any editor: two passes, wipes joined afterwards.
 

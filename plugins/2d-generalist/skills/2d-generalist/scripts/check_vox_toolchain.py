@@ -145,7 +145,7 @@ TOOL_SPECS: list[dict[str, Any]] = [
     },
     {
         "id": "qgis",
-        "name": "QGIS (Free GIS Map & DEM Heightmap Generator — replaces GEOlayers 3)",
+        "name": "QGIS (Free GIS Map & DEM Heightmap Generator: replaces GEOlayers 3)",
         "category": "gis_and_maps",
         "required": False,
         "commands": ["qgis", "qgis-bin"],
@@ -159,7 +159,7 @@ TOOL_SPECS: list[dict[str, Any]] = [
     },
     {
         "id": "inkscape",
-        "name": "Inkscape (Free SVG Vector Editor — replaces Adobe Illustrator)",
+        "name": "Inkscape (Free SVG Vector Editor: replaces Adobe Illustrator)",
         "category": "vector_and_raster",
         "required": False,
         "commands": ["inkscape"],
@@ -171,7 +171,7 @@ TOOL_SPECS: list[dict[str, Any]] = [
     },
     {
         "id": "krita",
-        "name": "Krita (Free Raster Cutout, Halftone & Texture Painter — replaces Photoshop)",
+        "name": "Krita (Free Raster Cutout, Halftone & Texture Painter: replaces Photoshop)",
         "category": "vector_and_raster",
         "required": False,
         "commands": ["krita"],

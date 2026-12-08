@@ -4,7 +4,7 @@ Use this for any video once it has been watched and heard (SKILL.md steps 1 to 4
 a description: what it is for, what it means, whether it is right, what is out of date, what is worth learning.
 Seeing every frame is not understanding. A summary that only retells the video in order is not this.
 
-Reading map: 1 Kind · 2 Purpose · 3 Thesis and structure · 4 Claims · 5 Craft · 6 Lessons · 7 Output · Per kind ·
+Reading map: 1 Kind, 2 Purpose, 3 Thesis and structure, 4 Claims, 5 Craft, 6 Lessons, 7 Output, Per kind
 Worked example.
 
 ## 1. Kind

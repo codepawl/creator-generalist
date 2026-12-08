@@ -15,12 +15,12 @@
 ## 1. Shared Architecture of Every Vox Map Scene (Pre-comp / High-Res Base Rule)
 
 From #02, #28, #31, #48:
-1. **Base resolution 3–4 times larger (`4000px–8000px`).**
+1. **Base resolution 3 to 4 times larger (`4000px to 8000px`).**
    - Never draw routes or text labels directly on a `1920x1080` frame if the camera zooms. Create a base map space (Base Map Comp / 3D Plane / SVG ViewBox) of at least **`3840x2160` up to `8000x8000`**.
 2. **Multi-Scale Tile Pyramid (#28).**
    - Use this to zoom from a view of a whole continent into a single canal (such as the Suez Canal) or a building:
      - Put the wide-angle screenshot or tile at the bottom.
-     - Put the mid-range and close-range (high resolution) screenshots on top at the matching position. Blend the edges with a lightly feathered mask (`Feather: 15–30px`).
+     - Put the mid-range and close-range (high resolution) screenshots on top at the matching position. Blend the edges with a lightly feathered mask (`Feather: 15 to 30px`).
      - Lock all these image layers to the same 3D plane (`Z = 0`). When the `35mm` Camera flies from far to near, the image stays perfectly sharp and does not break into grain.
 3. **Free high-quality map sources.**
    - **Old historical maps:** the *David Rumsey Map Collection* (`davidrumsey.com`, download the `6000px+` version as in the guide at #31) or the *Library of Congress*.
@@ -40,7 +40,7 @@ Vox does not keep the map screenshot as is. It splits the background from the ro
 4. **Dual-Layer Color-Shift Path (#48).**
    - Create 2 paths that overlap exactly and both run `Trim Paths`:
      - Lower layer: a white path (`Normal`, `Opacity: 65%`) that leads.
-     - Upper layer: an orange/yellow path (`Multiply` / `Screen`, `Opacity: 100%`) that runs `4–6 frames` later, while the white path fades to `0%`.
+     - Upper layer: an orange/yellow path (`Multiply` / `Screen`, `Opacity: 100%`) that runs `4 to 6 frames` later, while the white path fades to `0%`.
 
 ### B. Satellite-to-Blueprint Wipe (#40)
 - Align the satellite image of a building or area with the floor plan drawing (a blueprint/plan outline cut out with `Extract`).
@@ -61,11 +61,11 @@ Vox does not keep the map screenshot as is. It splits the background from the ro
 ### A. Terrain Emboss and Painted Cast Shadows (#02)
 Use this when you have only a flat 2D map image but want mountains that look raised when the camera tilts.
 1. **Make the relief.**
-   - Apply `Color Emboss` (`Direction: 130°`, `Relief: 3–6`, `Contrast: 100%`, blend mode `Multiply` or `Overlay`). You can also use a `Displacement Map` / `Mesh Warp` to push the mountain peaks up.
+   - Apply `Color Emboss` (`Direction: 130°`, `Relief: 3 to 6`, `Contrast: 100%`, blend mode `Multiply` or `Overlay`). You can also use a `Displacement Map` / `Mesh Warp` to push the mountain peaks up.
 2. **Paint long mountain shadows by hand (Hand-Painted Mountain Shadows).**
-   - Create a black solid/shape layer above the mountain range. Use a brush to paint shadow areas that follow the slopes on the side away from the sun. Apply `Fast Box Blur` (`15–30px`) and lower `Opacity` to `15%–25%`.
+   - Create a black solid/shape layer above the mountain range. Use a brush to paint shadow areas that follow the slopes on the side away from the sun. Apply `Fast Box Blur` (`15 to 30px`) and lower `Opacity` to `15% to 25%`.
 3. **Multi-layer drifting clouds in 3D space (3D Cloud Planes).**
-   - Place 2–4 cloud PNG layers with a transparent background at different `Z` heights above the map plane (`Z = -80` to `-250` in AE, or `Z = +0.5` to `+2.0` in Blender/Three.js). Lower `Opacity` to `35%–50%`.
+   - Place 2 to 4 cloud PNG layers with a transparent background at different `Z` heights above the map plane (`Z = -80` to `-250` in AE, or `Z = +0.5` to `+2.0` in Blender/Three.js). Lower `Opacity` to `35% to 50%`.
    - When the `35mm` Camera flies across and rotates slightly, the cloud layers drift at a different speed from the ground (parallax). This gives a very real sense of height from 2D material only.
 
 ### B. Extruded Country Pop-Up (#13, #57)
@@ -74,7 +74,7 @@ Use this to lift a country or an island off the map into a 3D block with side fa
   - Import the SVG of the country border -> `Convert to Mesh` -> add a `Solidify Modifier` (or `Extrude Mesh` in Geometry Nodes) -> UV Project the satellite image onto the top face (`Top Material`) and give the side walls a muted rock/earth colour (`Side Rim Material`) -> place a low-angle `Sun` light to cast real shadows onto the sea around it.
 - **In Resolve Fusion / After Effects (2.5D Stack, #13):**
   - Cut out the country area with a mask + `Roughen Edges`.
-  - Build the thickness by stacking `15–20` copies, each shifted `1px` on the `Z` axis (`index * 1`). Give the bottom layers a darker colour as the walls. Add one more layer pushed further down at the base with `Fast Box Blur` as the Drop Shadow.
+  - Build the thickness by stacking `15 to 20` copies, each shifted `1px` on the `Z` axis (`index * 1`). Give the bottom layers a darker colour as the walls. Add one more layer pushed further down at the base with `Fast Box Blur` as the Drop Shadow.
   - Add water waves around the coast. Duplicate the coastline outline, push it below, and apply `Roughen Edges` + a slow-moving `Turbulent Displace`.
 
 ---
@@ -133,7 +133,7 @@ Use this when you insert border lines, yellow planning zones or callout labels o
   - Never keyframe `Position` and `Point of Interest` separately if the camera must fly through many points. Connect the Camera to a **3D Null / Empty Controller**:
     - Use the Null `Position X/Y` to pan sideways and up or down.
     - Use `Position Z` (or the Null `Scale`) to zoom.
-    - Use the Null `Rotation X/Y/Z` to tilt the view (`Pitch` from `0°` looking straight down from above to `45°–60°` looking at the terrain at a slant).
+    - Use the Null `Rotation X/Y/Z` to tilt the view (`Pitch` from `0°` looking straight down from above to `45° to 60°` looking at the terrain at a slant).
 - **Standard speed graph (`Continuous Bezier` bell curve).**
   - Select all the camera keyframes -> turn on **`Continuous Bezier`** -> open the **Speed Graph**.
-  - Drag the two handles inward to make a sharp peak in the middle of the move (`Influence: 70%–85%` at both ends). The Camera starts softly, shoots very fast through the middle of the move, and brakes gently over a long ease as it lands on the target.
+  - Drag the two handles inward to make a sharp peak in the middle of the move (`Influence: 70% to 85%` at both ends). The Camera starts softly, shoots very fast through the middle of the move, and brakes gently over a long ease as it lands on the target.

@@ -1,6 +1,6 @@
 # Low-Poly Character Modeling & Topology from 2D References
 
-This guide distills a complete low-poly character modeling workflow (Parts 1–6) and translates every step into **Blender** (interactive & `bpy` headless script), **Three.js** (`BufferGeometry`), and **Crucible** (`mesh` recipe operations).
+This guide distills a complete low-poly character modeling workflow (Parts 1 to 6) and translates every step into **Blender** (interactive & `bpy` headless script), **Three.js** (`BufferGeometry`), and **Crucible** (`mesh` recipe operations).
 
 <!-- skill-navigation:start -->
 ## Reading Map
@@ -29,7 +29,7 @@ This guide distills a complete low-poly character modeling workflow (Parts 1–6
 - **Side Reference Plane:** Rotated $90^\circ$ around the vertical axis, offset to the side (`X < 0`) so it does not slice through the mesh in perspective view.
 - **Image Object Settings (Blender):**
   - Set `Depth` to **`Back`** and check **`Side: Front`** (one-sided) so the reference image never blocks the mesh when orbiting behind it.
-  - Enable `Opacity` ($0.4\text{–}0.6$) and disable **Selectable** (funnel filter icon -> arrow toggle in Outliner) so you never accidentally drag the reference plane.
+  - Enable `Opacity` ($0.4$ to $0.6$) and disable **Selectable** (funnel filter icon -> arrow toggle in Outliner) so you never accidentally drag the reference plane.
 - **Single-Image Fallback:** When only a single 2D front concept or 3/4 illustration is available, run `scripts/read_character_ref.py` to extract vertical landmark ratios ($Y_{\text{ankle}}, Y_{\text{knee}}, Y_{\text{crotch}}, Y_{\text{waist}}, Y_{\text{shoulder}}, Y_{\text{chin}}, Y_{\text{crown}}$) and infer side depths using standard stylized low-poly thickness ratios:
   - Foot length $\approx 1.8 \times$ foot width; ankle depth $\approx 1.0 \times$ ankle width.
   - Thigh/calf depth $\approx 1.05 \times$ limb width, with the knee cap forward by $+2\text{ cm}$ and calf apex back by $-1.5\text{ cm}$.
@@ -53,8 +53,8 @@ Build the character as **separate low-poly chunks** (`foot`, `leg`, `waist`, `to
 | **Arm** | Rotated Cube (`4`-sided) | Loop cuts for elbow and cuffs; slight backward elbow bend (series does not delete caps; the sleeve hides them) | `20` verts / `16` quads (`~32` tris/side) |
 | **Hand (Mitten)** | Cube (`8` verts) | Rotate, extrude one face, `Merge at Center` (`collapse`) the front pair and the back pair so it tapers to a point. Thumb is skill guidance, the series has none | `~18` verts / `~30` tris/side |
 | **Neck** | **3-vertex Cylinder** (`Fill: Nothing`) | Open triangular prism (`3` verts/ring); tuck top into jaw underside, bottom into collar | `6` verts / `3` quads (`6` tris total) |
-| **Head** | Hair shell + face patch + under-jaw faces | No box head. See [head-and-face.md](head-and-face.md): relief patch knifed from a plane, side-view profile, hair frames it | `~38` face verts, hair `~90–160` tris |
-| **Hair** | Open Cube Cap + Extruded Strips | Upper cap from 5-face cube; extrude triangular spikes (`Merge at Center`) + asymmetric front bangs | `~90–160` tris total |
+| **Head** | Hair shell + face patch + under-jaw faces | No box head. See [head-and-face.md](head-and-face.md): relief patch knifed from a plane, side-view profile, hair frames it | `~38` face verts, hair `~90 to 160` tris |
+| **Hair** | Open Cube Cap + Extruded Strips | Upper cap from 5-face cube; extrude triangular spikes (`Merge at Center`) + asymmetric front bangs | `~90 to 160` tris total |
 
 ---
 
@@ -66,7 +66,7 @@ Build the character as **separate low-poly chunks** (`foot`, `leg`, `waist`, `to
 5. Keep all bottom vertices coplanar at ground height ($0.0$).
 
 ### 2.2 Leg (`5-Vertex Open Cylinder`)
-Why 5 vertices? A 4-sided leg looks overly boxy from 3/4 angles, while 6–8 sides waste polygons. A **5-vertex cylinder** places one ridge down the front shin (catching a crisp 2-tone highlight/shadow split) and a flat face across the back calf.
+Why 5 vertices? A 4-sided leg looks overly boxy from 3/4 angles, while 6 to 8 sides waste polygons. A **5-vertex cylinder** places one ridge down the front shin (catching a crisp 2-tone highlight/shadow split) and a flat face across the back calf.
 1. Add a Cylinder with **`Vertices = 5`** and **`Cap Fill Type = Nothing`** (no top or bottom cap faces).
 2. Rotate the cylinder so one vertex points straight forward along the shin (or straight back, depending on whether the front shin or back calf needs a sharp crease).
 3. Match the ankle ring and upper-thigh ring to the 2D reference in Front and Side views.
