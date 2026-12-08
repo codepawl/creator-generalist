@@ -23,6 +23,14 @@ It also prints the share of stepped frames (identical to the one before). Near 1
 animation on twos (8 to 12 fps) should it sit near 50% or more; near 0% then means the stepped look never happened.
 The report and a 1 fps contact sheet go to `<video>_gate/`. Exit code 1 means a gate failed: fix it and rerun.
 
+**Overlap check (Remotion builds).** Give every label, pin, icon, photo card and caption a `data-collide`
+attribute. A probe component reads `getBoundingClientRect()` of each tagged element whose opacity, multiplied up
+the parent chain, is over 0.5, and logs every pair that overlaps by more than 6 px. It runs only when an input prop
+such as `probe: true` is set. A Node script calls `renderFrames` from `@remotion/renderer` with
+`imageFormat: 'none'`, `everyNthFrame: 3` and `onBrowserLog`, then lists each pair with its time range. Zero pairs
+is the pass. Two traps: CSS opacity is not inherited in `getComputedStyle`, and a margin inside a rotated wrapper
+still counts as part of that wrapper's box.
+
 ## 2. Looked-at part (contact sheet and full-size frames)
 
 More than about five pictures go through a subagent. Read one full-size frame for any small text.
@@ -34,7 +42,8 @@ More than about five pictures go through a subagent. Read one full-size frame fo
 2. **One focal point per frame:** the eye lands on one thing; a highlight, arrow or zoom points at it.
 3. **Surface matches the picked look:** flat paper and thin print borders by default; grain, ink bleed, torn edges and
    halftone only where `LOOK.md` picked a stylised option, and then on every card, not some.
-4. **Nothing pops:** every element eases in and out; nothing appears or vanishes between two frames.
+4. **Nothing pops:** every element eases in and out; nothing appears or vanishes between two frames. No screen
+   shake, white flash or overshoot bounce anywhere (`vox-modern-measured.md`, Motion inside a graphic).
 5. **No stiff repeats:** judged by eye on an 8 fps stretch of each group entrance. No two neighbouring elements share the exact size, angle and timing (the No Stiff Repeats law in SKILL.md).
 6. **Picture before word:** each highlight or zoom lands 4 to 8 frames before the word it shows.
 7. **Sound per event:** each stroke, pop, wipe and stamp has its own sound at its frame (`design-sound`).

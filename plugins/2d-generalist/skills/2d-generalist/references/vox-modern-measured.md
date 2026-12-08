@@ -64,6 +64,21 @@ This replaces the "under cap height, dim the rest to 30%" highlighter of `vox-ps
 - Exit: erase or fade over 0.8 s, wait 0.25 s, next chart. Or a hard cut.
 - Hold 3-8 s, as long as the sentence that goes with it.
 - A yellow arrow can point from a caption to a person in archival film.
+- No overshoot or bounce on graphics. An entrance fades up, rises about 14 px and grows from 96% over 0.4 s, ease-out.
+  A word-by-word Shorts caption may pop slightly (at most 106%); nothing else does.
+- Map camera: one continuous camera path per map scene, shared across beats on the same map, so the map never
+  jumps. A move takes 0.5-1.5 s with ease-out (biggest steps first). Only a long flight between far places uses an
+  ease-in-out bell. A hold drifts slowly (zoom 3-6% or a 1-2 degree pitch over the hold) and never freezes or shakes.
+- Impact without shake: weight comes from a hard cut to a photo, a stamp that lands at scale 1.12 to 1 over 7
+  frames with ease-out, a push into the photo, or a sinking icon (it lists, then slides under a waterline mask with
+  ease-in, and a ring spreads on the water). No screen shake, no white flash: both read as AI slop. [user note,
+  2026-12-08]
+- Labels: anchored to the map point and moving with the camera, 1-3 on screen at once. Label only what the voice
+  and the caption do not already carry, and keep the opening nearly label-free: no title card, no date card, no
+  "Sunday morning" captions under a clock. [user note, 2026-12-08]
+- Zero overlaps: no label, pin, icon, photo or caption touches another one in any frame. A moving group (a fleet,
+  a counter) moves to the side of its line away from the labels it will pass. The `qa-and-gates.md` overlap check
+  proves it.
 
 ## Sound
 
