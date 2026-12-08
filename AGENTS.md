@@ -6,6 +6,10 @@ editorial motion graphics) and `game-generalist` (playable games on web, Godot, 
 
 ## Hard rules when editing this repository
 
+Run `python3 tools/check_pack.py` before every commit: it checks every rule below that a machine can verify (line
+limit, frontmatter, command policy, folder and install lists, mode names, private data, English only) and names the
+fix for each problem. CI runs it and the Python tests on every push and pull request (`.github/workflows/check.yml`).
+
 - Every `SKILL.md` stays at or under 100 lines. Its frontmatter has only `name`, `description` and `license`, with
   `description` in double quotes so it parses as YAML. Put detailed rules in `references/`.
 - Skills load on their own: never add `disable-model-invocation` to a skill other than the commands `3dg`, `2dg` and `gameg`.
