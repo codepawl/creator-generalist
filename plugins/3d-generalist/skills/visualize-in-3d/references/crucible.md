@@ -1,5 +1,16 @@
 # Crucible, the engine for every output
 
+<!-- skill-navigation:start -->
+## Reading map
+
+- [Crucible, the engine for every output](#crucible-the-engine-for-every-output)
+- [When to use what](#when-to-use-what)
+- [Setup](#setup)
+- [A live app](#a-live-app)
+- [From the plan file to a film](#from-the-plan-file-to-a-film)
+- [Faults seen](#faults-seen)
+<!-- skill-navigation:end -->
+
 [Crucible](https://github.com/codepawl/crucible) is a WebGL2 engine that draws every output of this skill: live apps,
 films and stills. In an app it is a library (`CrucibleRenderer` with parts and a camera frame); for films and stills
 an agent drives it through an MCP server that takes a scene as a JSON recipe, returns PNG previews and review grids,

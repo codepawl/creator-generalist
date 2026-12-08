@@ -267,7 +267,7 @@ Not from the video. Each point below is common UE5 practice. Test with one objec
 - **Nanite on import**: In the static mesh import options tick Build Nanite, or open the mesh and tick Enable Nanite Support in Nanite Settings, then Apply Changes. Use it on dense opaque and masked meshes. It is not for translucent materials. For skinned meshes check your version's notes.
 - **Collision**: Name extra meshes in the same FBX `UCX_<MeshName>_01` for convex shapes, `UBX_` for boxes, `USP_` for spheres and `UCP_` for capsules. Unreal uses them as simple collision. Keep each hull convex.
 - **Lightmap UVs**: Static baked lighting needs a second UV set (UV1) with no overlap. You can make it in Blender, or tick Generate Lightmap UVs on import. Lumen does not need lightmap UVs. Set the correct Lightmap Coordinate Index in the mesh editor if you have baked lighting.
-- **Textures and materials**: Blender normal maps are OpenGL, Unreal expects DirectX, so turn on Flip Green Channel on the texture. Turn sRGB off for normal and data maps. Imported materials are basic. Build one master material with parameters and make instances, as in the glow entry above.
+- **Textures and materials**: Blender normal maps are OpenGL, Unreal expects DirectX, so turn on Flip Green Channel on the texture. Turn sRGB off for normal and data maps. Verify or re-encode downloaded `.png` textures to true PNG before Interchange import, because WebP payloads saved with a `.png` extension fail with `Texture has zero width or height`. Imported materials are basic. Build one master material with parameters and make instances, as in the glow entry above.
 
 ## Cinematics for video
 

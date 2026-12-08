@@ -1,5 +1,20 @@
 # Ink look, showcase and "how it's made" film
 
+<!-- skill-navigation:start -->
+## Reading map
+
+- [Ink look, showcase and "how it's made" film](#ink-look-showcase-and-how-its-made-film)
+- [Reading map](#reading-map)
+- [The look](#the-look)
+- [Build the scene](#build-the-scene)
+- [Effects](#effects)
+- [Detail levels](#detail-levels)
+- [Clearance check](#clearance-check)
+- [Showcase render](#showcase-render)
+- [How it's made film](#how-its-made-film)
+- [Posting](#posting)
+<!-- skill-navigation:end -->
+
 The crisp pixel-splat diorama look that trends on X, rebuilt from its published method with our own code. The
 example is the windmill island (`windmill.js`). A showcase render and a 36 s explainer of the method both shipped from
 it on 2026-11-17.

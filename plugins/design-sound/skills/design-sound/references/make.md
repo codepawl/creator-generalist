@@ -1,5 +1,25 @@
 # Sounds made by code (make.py, resynth.py, designs.py)
 
+<!-- skill-navigation:start -->
+## Reading map
+
+- [Sounds made by code (make.py, resynth.py, designs.py)](#sounds-made-by-code-makepy-resynthpy-designspy)
+- [Why](#why)
+- [The learned model (resynth.py)](#the-learned-model-resynthpy)
+- [Controls](#controls)
+- [Designs (designs.py)](#designs-designspy)
+- [Sources to learn from](#sources-to-learn-from)
+- [Layered hits (hit.py)](#layered-hits-hitpy)
+- [Physics (physics.py)](#physics-physicspy)
+- [Every element has a sound](#every-element-has-a-sound)
+- [UI sounds](#ui-sounds)
+- [Density (density.py)](#density-densitypy)
+- [Checks](#checks)
+- [Placing a take](#placing-a-take)
+- [Measured](#measured)
+- [Limits](#limits)
+<!-- skill-navigation:end -->
+
 Reading map: Why, The learned model, Controls, Designs, Checks, Placing a take, Measured, Limits.
 
 ## Why
@@ -134,6 +154,7 @@ have one. Then build to that answer. Without an answer, start warm and quiet:
 - Keep the UI stem well under the content, about 12 dB or more under a playing shot.
 - Vary the tone: each kind of event gets its own pitch, and repeats vary a little, so a burst of events sounds like
   a soft patter, never one chirp repeated.
+- Prefer soft CC0 mouse/UI recordings from `sound-library` over raw synthetic numpy beeps, and trim leading silence to the onset so clicks match DOM hit frames (2026-12-01).
 
 The owner heard the first showreel's timeline landings as "chirpy" and shrill (2026-11-22).
 

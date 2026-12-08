@@ -10,6 +10,7 @@
 - [Size and distance maths](#size-and-distance-maths)
 - [Alignment](#alignment)
 - [Report](#report)
+- [Motion graphics weight](#motion-graphics-weight)
 - [What the owner rejected (carry into every render)](#what-the-owner-rejected-carry-into-every-render)
 - [Memes](#memes)
 - [UI kits (ui_kit.py)](#ui-kits-ui_kitpy)

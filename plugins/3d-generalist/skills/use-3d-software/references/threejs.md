@@ -95,7 +95,7 @@ Ready assets: CodePawl's free GLB packs on Hugging Face (https://huggingface.co/
 3. Each frame: `timer.update()`, then `mixer.update(timer.getDelta())` with `const timer = new THREE.Timer()`.
 4. Blend: `idle.crossFadeTo(walk, 0.3, true)`.
 - Use when / pitfalls: a character that slides needs root motion handled in code or removed in Blender. A clip that
-  pops at the loop needs first and last keys equal.
+  pops at the loop needs first and last keys equal. GLB exports strip colons from Mixamo bone names (`mixamorigLeftLeg`, not `mixamorig:LeftLeg`), so resolve bone/joint names dynamically from loaded scene nodes.
 - Source: [Animation system](https://threejs.org/docs/#manual/en/introduction/Animation-system)
 
 **Morph targets for faces**

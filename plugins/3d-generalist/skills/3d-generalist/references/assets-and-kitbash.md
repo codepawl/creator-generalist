@@ -29,6 +29,13 @@ description. An asset with a licence risk (ripped from a game, non-commercial, u
 one line and ask the user once whether to accept it. Yes: use it, the responsibility is theirs. No: skip it and use
 a clean source. Never run untrusted Python scripts bundled inside downloaded `.blend` files.
 
+### Engineered hardware & exact CAD (`.STEP` before photo modeling)
+
+When the subject is an existing machine, vehicle sub-system, electronics enclosure, connector, fastener or datacenter/industrial gear, exhaust primary engineering CAD sources before modeling from photos:
+1. **Standards & open-hardware archives:** Open Compute Project (`opencompute.org/wiki/.../SpecsAndDesigns` and `/contributions/`), NASA 3D Resources, CERN EDMS, NIH 3D. Check both recent spec bundles and prior revision `.stp`/`.zip` archives, since latest packages sometimes omit sub-assemblies.
+2. **OEM component portals (by exact part number):** McMaster-Carr, Misumi, TE Connectivity, Amphenol, Molex, Danfoss, Parker, CPC, Staubli, DigiKey/SnapMagic. Import standard ports, valves, fans and fasteners instead of hand-building boxes.
+3. **Engineering CAD hubs:** GrabCAD, TraceParts, 3D ContentCentral (record author & license in `CREDITS.md`; never run downloaded scripts).
+
 ### Ready GLB packs from CodePawl (free on Hugging Face)
 
 Check these before a wider search, and check what is new first: list the live packs sorted by update (`https://huggingface.co/api/datasets?author=codepawl&sort=lastModified&direction=-1`) and the public repos at https://github.com/codepawl. A pack or repo not in this table may be newer than it, and the live card wins over this table for counts, tiers and licence (table checked 2026-11-07). Each pack is already converted to `.glb` with web, KTX2, LOD, mobile and engine
