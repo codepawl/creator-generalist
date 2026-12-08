@@ -174,12 +174,18 @@ Stylised options, not seen in Vox, that a user asked for. Use each one at most o
   on its hinge, showing the plain paper back first. Put `perspective()` inside the flap's own transform (an
   ancestor's `rotate` flattens `preserve-3d`), hide back faces, and shade the flap by `sin` of its angle. Start
   0.3 s after the slide lands, 0.8 s, slow start and soft landing, no bounce. A sheet that was folded keeps its
-  crease for the rest of the shot (a user asked for it: a fold with no crease looks fake). Draw it on both halves
-  while they move: a thin valley line that wanders a little (slow sines plus seeded jitter, never ruled), a pale
-  lit lip just under it, soft shading on each half toward the valley (every edge of the shading band fades to 0,
-  or the band shows as a second hard strip), and short darker nicks where the fibres are
-  crushed at the two ends. Shade in warm brown (about `#5a3d1e`, multiply), not black, for a warm handmade feel.
-  The crease is sharpest as the sheet opens and relaxes by about a third over the next 1.2 s.
+  crease for the rest of the shot (a user asked for it: a fold with no crease looks fake). Fade it in over 0.3 s
+  as the flap lands. Drawn while the halves still move, the line splits into dashes at the hinge. Draw:
+  - a valley line about 0.2 % of the sheet width thick that drifts 2 to 4 px irregularly (random heights at about
+    ten knots joined smoothly, plus fine jitter). A line on slow sines reads as ruled at full frame,
+  - a pale lit lip just under it in its own layer without `multiply`, because a light stroke under multiply
+    vanishes,
+  - soft shading on each half toward the valley, with every edge of the band fading to 0, or the band shows as a
+    second hard strip,
+  - a stroke gradient along the line that is darkest near the ends, where the fibres are crushed, and fades out just
+    inside the paper edge, so no stub sticks past the sheet.
+  Shade in warm brown (about `#5a3d1e`), not black, for a warm handmade feel. The crease is sharpest right after it
+  lands and relaxes by about a third over the next 1.2 s.
 - Torn join: two halves cut by `clip-path` polygons along one tear line come together from both sides, 0.75 s.
   Draw the tear as a few slow sine waves plus small seeded fibre steps (a regular zigzag looks like a saw). Show
   the paper's pale core as a thin polyline on the tear only, clipped to the sheet. A `drop-shadow` outline on
