@@ -38,11 +38,13 @@ on a cut while still speeding up (transitions). Then it reports, per video and n
 
 - holds: how many are still and how many drift, and the median drift in frame widths per second,
 - marks: how many element events fall during camera moves, still holds or drifting holds,
+- gestures: the share of push-in, pull-out and pan among clean moves, and the longest run of moves in a row with
+  the same gesture (a long run of one push reads as repetitive, whatever each move looks like),
 - zoom-led and pan-led moves: median length with the 25th and 75th percentile, zoom and pan, where the speed peaks,
   and the `cubic-bezier(x1, 0, x2, 1)` with the same peak, ready to paste into CSS or Remotion `Easing.bezier`.
 
-Measured on seven Vox history videos (2026-12). Five are collage-led (many marks); two are footage-led and have
-few clean moves, so their move numbers are left out:
+Measured on seven Vox history videos (2026-12). Only two of them are paper-desk collages. The others lead with
+footage or a digital map. Two footage-led videos have few clean moves, so their move numbers are left out:
 
 | Measure | Range across the videos |
 | --- | --- |
@@ -51,10 +53,12 @@ few clean moves, so their move numbers are left out:
 | Holds | mostly still in two videos (45 of 51, 99 of 125), mostly drifting in five |
 | Drift when drifting | 0.004 to 0.016 frame widths per second, zoom counted as its relative change |
 | Marks during camera moves | 28 to 62 % of element events. Only 0 to 11 % fall in still holds |
+| Gestures | pan 40 to 69 %, push-in 21 to 47 %, pull-out 10 to 30 %. Longest run of one gesture 4 to 8 moves in 4 to 15 minutes |
 
 So the camera keeps moving while the pen draws: start a move with the mark it follows, do not park the camera
-and then draw. A video can hold still for seconds. If the user calls still holds frozen, drift at 0.004 to
-0.006 frame widths per second in total. Faster drift and `measure_motion.py` reads the whole shot as one move.
+and then draw. A video can hold still for seconds. If a hold feels frozen, give it a move or a mark rather than
+more drift. Keep drift at 0.004 to 0.006 frame widths per second at most. Faster drift and `measure_motion.py`
+reads the whole shot as one move.
 
 ## 3. Check your own render
 
@@ -62,6 +66,11 @@ Render the cut, run section 1 on it, then section 2 on both folders and compare 
 first on a shot whose camera path you set: the measured length and peak must match what the code says before you
 trust the reference numbers. `measure_motion.py --compare a/motion.json b/motion.json` prints the two summaries
 side by side.
+
+Add `--max-run N` to `style_profile.py` to exit 1 when a video has more than N camera moves in a row with the same
+gesture. Scale N to length: 3 for a one-minute Short. The metric counts camera moves only. It does not see that
+every print enters the same way or that every beat joins the same way, which also reads as repetitive: list each
+beat's entrance and join by hand.
 
 ## 4. Limits
 

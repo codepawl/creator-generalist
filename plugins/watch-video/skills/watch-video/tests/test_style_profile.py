@@ -29,3 +29,11 @@ def test_noise_short_and_transition_moves_are_dropped():
     ]}
     kept = style_profile.clean_moves(shot)
     assert [segment["start"] for segment in kept] == [0.5]
+
+
+def test_gesture_runs_find_the_same_push_repeated():
+    moves = [move(0, 2, 0.02, 12), move(3, 2, 0.03, 9), move(6, 2, 0.02, 15), move(9, 2, 0.4, 2), move(12, 2, 0.01, -20)]
+    runs = style_profile.gesture_runs(moves)
+    assert runs["longest_run"] == 3
+    assert runs["longest_run_gesture"] == "push-in"
+    assert runs["share"] == {"pan": 0.2, "pull-out": 0.2, "push-in": 0.6}

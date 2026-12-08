@@ -126,7 +126,9 @@ Whether you build in **Remotion + Three.js**, **DaVinci Resolve Fusion** or **Bl
 
 The Vox history videos that tell a story from archive material use a desk collage, not a modern flat theme. A
 user called the flat theme with chips and glow "AI slop" and asked for this look instead. Torn paper is part of
-this look, so the 2026-11-09 note above does not apply here.
+this look, so the 2026-11-09 note above does not apply here. Of seven Vox history videos sampled in 2026-12, only
+two are paper-desk collages. The others lead with footage or a digital map, so read the camera numbers below as
+the channel's style and the paper motions in B2 as the desk look's style.
 
 ### A. The look
 
@@ -153,6 +155,34 @@ this look, so the 2026-11-09 note above does not apply here.
 A typewriter face is often proportional. Measure the typed width in the browser (`canvas.measureText`) before you
 size a strike or a highlight. Do not estimate it from the character count.
 
+### B2. Paper motion vocabulary
+
+A cut where every sheet enters the same way reads as dull and repetitive, whatever the camera does. A user said
+so of a render where every print slid up and every shot pushed in. Give each beat a different entrance and use
+every direction. Seen in the Vox paper-desk videos (measured from frame strips):
+
+- Place: the sheet slides in from any side (left, right, up, down) tilted 10 to 15 degrees and turns flat as it
+  lands, 0.6 s, `cubic-bezier(0.2, 0.9, 0.25, 1)`. Scale it up 2 to 3 % while it is in the air.
+- Lift-off reveal: the top sheet is lifted away to a side and shows the sheet under it, 0.4 s, ease-in.
+- Page flip, a rough-edged wipe on a label, and a sheet that peeks in from behind a border.
+- Pan across a row of prints with zero zoom while a year tag swaps, and a card that slides in vertically.
+- Colour is stamped (red stamp, highlight, ring) only after the sheet has landed.
+
+Stylised options, not seen in Vox, that a user asked for. Use each one at most once or twice in a cut:
+
+- Unfold: the sheet arrives folded on a horizontal crease. The lower half lies flat and the upper half swings over
+  on its hinge, showing the plain paper back first. Put `perspective()` inside the flap's own transform (an
+  ancestor's `rotate` flattens `preserve-3d`), hide back faces, and shade the flap by `sin` of its angle. Start
+  0.3 s after the slide lands, 0.8 s, slow start and soft landing, no bounce.
+- Torn join: two halves cut by `clip-path` polygons along one tear line come together from both sides, 0.75 s.
+  Draw the tear as a few slow sine waves plus small seeded fibre steps (a regular zigzag looks like a saw). Show
+  the paper's pale core as a thin polyline on the tear only, clipped to the sheet. A `drop-shadow` outline on
+  the whole shape gives a white halo.
+- Tear exit: the halves drift a hand's width apart, turn a few degrees and stay, 1.0 s. Use it on the payoff.
+
+Every motion is a pure function of time. Never leave a blank sheet on screen during a transition: start typing as
+the memo lands, and place the first print of a beat before a cover or pan brings it in.
+
 ### C. Camera
 
 Measure the reference with `watch-video` (`references/measure-camera.md`). Seven Vox history videos gave:
@@ -162,8 +192,13 @@ Measure the reference with `watch-video` (`references/measure-camera.md`). Seven
 - 28 to 62 % of marks and print moves happen while the camera moves, and only 0 to 11 % in still holds. Start a
   move with the mark it follows (the pen line, the print that slides in) and let it land after the mark.
 - Holds are mostly still in two videos and mostly drifting in five, at 0.004 to 0.016 frame widths per second
-  with zoom counted as its relative change. If the user calls a still hold frozen, drift at 0.004 to 0.006 in
-  total. Our first render drifted at about 0.014 and the measured cut had no holds at all.
+  with zoom counted as its relative change. If a hold feels frozen, give it a move or a mark, not more drift. A
+  render that drifted at about 0.014 had no holds at all when measured. Drift at 0.004 to 0.006 at most.
+- Gestures (push-in, pull-out, pan) across the seven: pan 40 to 69 %, push-in 21 to 47 %, pull-out 10 to 30 %.
+  Give each beat one main gesture and never the same one in two neighbouring beats. Mix in true still holds
+  (drift 0) and tilts down to a memo. A user found a cut "boring and repetitive" because every shot slowly pushed
+  in. The cause was a camera helper whose zoom drift defaulted to a push: default zoom drift to 0 and pick a
+  push only where the voice-over narrows to one thing.
 
 Build each shot camera as a slow drift for the whole shot plus eased moves added on top. Each move adds its own
 change scaled by its own ease, so moves can overlap and the speed never jumps. Blend zoom in log space. Presets per
@@ -172,18 +207,49 @@ footage type:
 | Footage | Move length | Ease | Drift | Zoom drift |
 | --- | --- | --- | --- | --- |
 | Chart or map | 2.2 s | `cubic-bezier(0.5, 0, 0.3, 1)` | 0.002 fw/s | 0.25 %/s |
-| Photo | 1.6 s | `cubic-bezier(0.5, 0, 0.3, 1)` | 0.002 fw/s | 0.35 %/s push |
+| Photo | 1.6 s | `cubic-bezier(0.5, 0, 0.3, 1)` | 0.002 fw/s | 0, or 0.35 %/s when this beat's gesture is a push |
 | Document or memo | 1.1 s | `cubic-bezier(0.45, 0, 0.35, 1)` | 0.0015 fw/s | 0.2 %/s |
 
 Never upscale a scan: at the deepest zoom, keep one screen pixel per source pixel or less. When a push goes into a
 small part of a big chart (an island on an ocean chart), bake that part again from the full-size scan as its own
 print and lay it over the chart as the camera arrives (look C).
 
+### C2. Joins between beats
+
+Vary the join too, and never use the same join twice in a row:
+
+- Cut: on a hard beat in the voice-over.
+- Lift: the old beat's prints are swept off to an upper corner with a growing shadow while the next beat already
+  lies on the desk, 0.9 s.
+- Cover: the next beat slides up over the old one as a whole sheet, 0.65 s. A dark desk over a dark desk does not
+  read, so dim the old beat to about 55 % and give the new sheet a strong shadow along its top edge. The new
+  sheet must already carry its first print.
+- Pan across the desk: the camera travels one frame width. Move a desk twice as wide (the desk plus a mirrored
+  copy) together with both beats, so the grain moves with the prints, 1.2 s.
+
+### C3. Maps
+
+A map should move the story, not sit as a backdrop. Two looks work in the desk collage:
+
+- A real period chart (a scanned 1941 sea chart). Draw the route with the red pen and let a small print of the
+  fleet ride the pen tip. The camera tracks the tip with overlapping moves (1.3 s long, a new one every 0.6 s),
+  so it follows without stopping. Ring the start and the end. Type each place name as the line reaches it.
+- A chart drawn from real geography (Natural Earth coast lines, the historical track) printed as an old chart:
+  paper texture, a sepia wash and darker edges, tan land with hatching, water lining (a few thin coast lines
+  fading out to sea), rhumb lines from a compass rose, a double frame and typed labels. Without the aging it
+  reads as a digital map.
+
+Keep the push into the map for the one beat where the place matters most. Label only what the voice-over names.
+
 ### D. Check
 
 - Freeze check: `ffmpeg -i cut.mp4 -vf freezedetect=n=0.0008:d=0.5 -f null -` must report no freeze.
 - Camera check: run `measure_motion.py` and `style_profile.py` on your own render and compare move lengths and
-  speed peaks with the reference profile.
+  speed peaks with the reference profile. Add `--max-run 3` to fail when more than three camera moves in a row
+  share one gesture. The gesture metric does not see repeated element entrances: list each beat's entrance and
+  join and check that no two neighbours match.
+- Render frame strips around every entrance and join (stills at 0.1 s steps), because single stills cannot show
+  a stutter or a blank sheet mid-transition.
 - Read the chart labels you mark from a gridded copy before you place a ring or a highlight, and mark only what
   the voice-over says. A chart that does not show the named things (all eight ships, the fuel tanks) is the wrong
   chart for that mark. Use a typed list instead.

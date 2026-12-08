@@ -91,6 +91,29 @@ def move_group(moves):
     }
 
 
+def gesture(move):
+    """push-in, pull-out or pan: what the viewer feels the camera doing."""
+    if abs(move["zoom_percent"]) / 100 > abs(move["pan_frame_widths"]):
+        return "push-in" if move["zoom_percent"] > 0 else "pull-out"
+    return "pan"
+
+
+def gesture_runs(moves):
+    """Share of each gesture, and the longest run of clean moves in a row with the same gesture.
+
+    A long run of one gesture is what reads as repetitive (the same slow push in every shot), whatever the numbers
+    of each single move look like.
+    """
+    names = [gesture(move) for move in moves]
+    share = {name: round(names.count(name) / len(names), 2) for name in sorted(set(names))} if names else {}
+    longest, longest_name, run = 0, None, 0
+    for index, name in enumerate(names):
+        run = run + 1 if index and names[index - 1] == name else 1
+        if run > longest:
+            longest, longest_name = run, name
+    return {"share": share, "longest_run": longest, "longest_run_gesture": longest_name}
+
+
 def profile(path):
     data = json.loads(path.read_text())
     moves, holds = [], []
@@ -119,6 +142,7 @@ def profile(path):
             "during_still_holds": sum(1 for event in events if mostly_inside(event, still)),
             "during_drifting_holds": sum(1 for event in events if mostly_inside(event, drifting)),
         },
+        "gestures": gesture_runs(moves),
         "zoom_led_moves": move_group(zoom_led),
         "pan_led_moves": move_group(pan_led),
     }
@@ -132,6 +156,9 @@ def describe(result):
     marks = result["marks"]
     lines.append(f"   marks and element moves: {marks['count']}, during camera moves {marks['during_moves']}, "
                  f"during still holds {marks['during_still_holds']}, during drifting holds {marks['during_drifting_holds']}")
+    gestures = result["gestures"]
+    lines.append(f"   gestures: {gestures['share']}, longest run of one gesture: {gestures['longest_run']} "
+                 f"({gestures['longest_run_gesture']})")
     for label, key in (("zoom-led", "zoom_led_moves"), ("pan-led", "pan_led_moves")):
         group = result[key]
         if group is None:
@@ -148,6 +175,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("inputs", nargs="+", type=Path, help="motion.json files or the folders that hold them")
     parser.add_argument("--json", type=Path, help="also write every profile to this file")
+    parser.add_argument("--max-run", type=int,
+                        help="exit 1 when a video has more camera moves in a row with the same gesture (check your own render)")
     arguments = parser.parse_args()
     results = []
     for item in arguments.inputs:
@@ -157,6 +186,14 @@ def main():
             print(describe(results[-1]))
     if arguments.json:
         arguments.json.write_text(json.dumps(results, indent=1))
+    if arguments.max_run is not None:
+        repetitive = [result for result in results if result["gestures"]["longest_run"] > arguments.max_run]
+        for result in repetitive:
+            gestures = result["gestures"]
+            print(f"REPETITIVE {Path(result['video']).name}: {gestures['longest_run']} {gestures['longest_run_gesture']} moves "
+                  f"in a row. Give neighbouring shots different gestures (pan, pull-out, still hold, push-in).")
+        if repetitive:
+            raise SystemExit(1)
 
 
 if __name__ == "__main__":
