@@ -279,6 +279,8 @@ wobble with a sketchy-animation feel, 2026-12-09).
   changes how the browser rasterizes the sheet, and that shows as a one-frame jump. Hold its noise seed still
   while the scale is 0: a stepping seed on an idle filter still redraws the page (see D).
 - Never boil captions, the camera or the desk: the words must stay crisp, and a boiling desk reads as an earthquake.
+- A half-scale preview halves the displacement: at 540p, 0.6 px and 1.2 px rendered almost the same (mean
+  difference 0.16 of 255), and only 2.0 px showed. Judge boil strength on a full-size clip of one held shot.
 - Measured on a hold: the mean frame change rose from 0.5 to about 1.0 (0 to 255 scale) on boil steps. Vox holds
   measured 0.2 to 1.2, so this stays inside the reference.
 
