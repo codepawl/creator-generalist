@@ -276,7 +276,8 @@ wobble with a sketchy-animation feel, 2026-12-09).
 - Boil only when nothing else moves. Ramp it in over about 0.35 s once the camera is under about 0.35 px per frame
   and the sheet has landed, and ramp it out before a join or an exit. Paper in motion never boils.
 - Keep the filter on the sheet at scale 0 instead of adding it when the boil starts. Adding or removing a filter
-  changes how the browser rasterizes the sheet, and that shows as a one-frame jump.
+  changes how the browser rasterizes the sheet, and that shows as a one-frame jump. Hold its noise seed still
+  while the scale is 0: a stepping seed on an idle filter still redraws the page (see D).
 - Never boil captions, the camera or the desk: the words must stay crisp, and a boiling desk reads as an earthquake.
 - Measured on a hold: the mean frame change rose from 0.5 to about 1.0 (0 to 255 scale) on boil steps. Vox holds
   measured 0.2 to 1.2, so this stays inside the reference.
@@ -325,6 +326,12 @@ An attack or any action beat gets one simple animated element, not a new scene, 
   still reported, render stills around it. Stills that change smoothly mean a renderer fault. A jump in the stills
   is a paper that appears or vanishes: fix it in the scene. Two causes seen: a lift whose sheet still showed a
   corner when the join ended, and SVG gradient ids repeated in two copies of one sheet (use `useId`).
+- When the stills change smoothly and the video still jumps, compare each video frame with the still of the same
+  frame: the frames that differ show what the video drew wrong. Two renderer faults seen, both only in video
+  renders: `backface-visibility: hidden` culled the front face of a 3D flap for the last frames of every unfold
+  (the top half vanished, then popped back), so render one face at a time, picked from the angle; and an idle SVG
+  filter whose seed kept stepping redrew the page and made a folding sheet jump on alternate frames, so step a
+  boil seed only while it boils.
 - Render frame strips around every entrance and join (stills at 0.1 s steps), because single stills cannot show
   a stutter or a blank sheet mid-transition.
 - Read the chart labels you mark from a gridded copy before you place a ring or a highlight, and mark only what
