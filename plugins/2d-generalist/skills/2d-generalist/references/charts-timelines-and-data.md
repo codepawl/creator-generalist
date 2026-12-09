@@ -13,7 +13,7 @@
 ## 1. True-Scale 2D and 3D Timeline Rulers (#34, #36, #44, #58, #65)
 
 ### A. Ruler First, Events After (Ruler-First Proportional Scale, #65)
-1. **Use a very wide pre-comp (`5000px–12000px`).**
+1. **Use a very wide pre-comp (`5000px to 12000px`).**
    - Create a composition or plane `5000x1080` or `10000x1080` wide (#34, #36). Lay out the whole time axis on it before you bring it into the main `1920x1080` comp, which a Camera/Null controls.
 2. **Build a ruler with evenly spaced ticks (Repeater Tick Track).**
    - Draw one small vertical tick (`Height: 16px`, `Stroke: 2px`). Use `Repeater` (2D), `sDuplicate` (Fusion) or `Geometry Nodes` (Blender) to duplicate it into `N` ticks with a fixed spacing (for example `40px` per year).
@@ -23,17 +23,17 @@
 ### B. Event Branches and Highlight Circles with a Flashing Centre (#36)
 - When the main timeline line (`Trim Paths`) reaches an event marker and stops, do the following:
   1. A thinner side branch (`Stroke`) grows at a right angle, up or down, and joins a **Circle Frame**. To make the circle draw smoothly from where the straight branch ends, rotate the circle `Rotation` by `±90°`. The start point of the circle must then match the end point of the straight segment.
-  2. **Flashing Pulse Marker (radar point).** At the intersection on the main axis, place a small `500x500` comp with 2–3 concentric circles. Scale them `Scale: 0% -> 100%` out of phase with each other. The outermost circle fades `Opacity: 60% -> 0%` with a light `Glow`.
+  2. **Flashing Pulse Marker (radar point).** At the intersection on the main axis, place a small `500x500` comp with 2 to 3 concentric circles. Scale them `Scale: 0% -> 100%` out of phase with each other. The outermost circle fades `Opacity: 60% -> 0%` with a light `Glow`.
   3. **Sliding frame mask (Circle/Box Track Matte).** The archive photo (after `Extract` + `Tint` or `Roughen Edges`) slides gently, with `Motion Blur`, inside the circle or box mask.
   4. To compare 2 opposing event streams, duplicate the branch cluster and **flip it to the other side of the timeline axis** (`Flip Vertical` around an Anchor Point on the main axis).
 
 ### C. 3D Space Timeline and Historical Film Strip (#44, #58)
 1. **Build a reusable Holder (frame container) architecture (#44).**
-   - Create 5–10 `Holder` pre-comps (or 3D Image Planes in Blender/Three.js). Give each holder a grey or ivory border frame (`Subtract Mask` border) and a `Roughen Edges` effect that makes an old postcard edge.
+   - Create 5 to 10 `Holder` pre-comps (or 3D Image Planes in Blender/Three.js). Give each holder a grey or ivory border frame (`Subtract Mask` border) and a `Roughen Edges` effect that makes an old postcard edge.
    - Offset the Holders in 3D space (different `X`, `Y` and `Z` depth, with a slight `Orientation/Rotation` tilt).
 2. **Create 3D depth.**
    - Place a dark map or document very deep behind (far `Z`, `Invert` + lower `Saturation` + `Vignette`).
-   - Let extracted text cutouts (in `Overlay` / `Screen` mode, `Opacity: 20%–35%`) float **in front, close to the camera lens**. This makes a blurry foreground bokeh.
+   - Let extracted text cutouts (in `Overlay` / `Screen` mode, `Opacity: 20% to 35%`) float **in front, close to the camera lens**. This makes a blurry foreground bokeh.
    - Turn on **35mm Camera Depth of Field** and keyframe `Focal Distance` to follow the Holder photo that the narration is about.
 
 ---
@@ -60,7 +60,7 @@ Use this when you build a chart with dozens of bars of different heights.
   1. Keyframe `Scale Y: 0% -> 100%` (with `Easy Ease`) **inside `Rectangle Transform` (Shape Property)**, with the small Anchor Point at the bar bottom.
   2. When you duplicate the bar for the next 20 years, drag only **`Layer Transform Scale Y`** (with the overall Anchor Point also at the bar bottom) up or down to the data value. The inner grow animation `0 -> target value` keeps its speed and smoothness, and you never touch the keyframes again.
 - **Double bar structure (Shadow/Comparison Bar):**
-  - Put a dark bar (`Multiply`) underneath and a bright yellow bar (`#FFE600` / `Hard Light`) that grows `3–5 frames` later. This compares 2 values or adds depth on a graph-paper background (`Extracted Grid` in `Multiply` / `Overlay` `20%`).
+  - Put a dark bar (`Multiply`) underneath and a bright yellow bar (`#FFE600` / `Hard Light`) that grows `3 to 5 frames` later. This compares 2 values or adds depth on a graph-paper background (`Extracted Grid` in `Multiply` / `Overlay` `20%`).
 
 ### B. Reveal a Chart in 3D Space with a Track Matte and Motion Blur (#47)
 - Make the line/area chart (with a yellow fill + light `Glow`) and the year markers (`1940`, `1950`...) **3D** layers in front of a dark archive photo background (for example a flag or a map with `Saturation` lowered, `Gaussian Blur` raised and a `Vignette`).

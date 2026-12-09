@@ -1,0 +1,40 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pack-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2, no floating major tag
+      - name: Hard rules from AGENTS.md
+        run: uv run --no-project --python 3.12 python tools/check_pack.py
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2, no floating major tag
+      # watch-video draws time stamps with ffmpeg's drawtext filter, which the Ubuntu build includes.
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      # Tests that need Blender, a GPU model or a browser skip on their own; the Blender shell gates are not run here.
+      - name: Python tests
+        run: |
+          status=0
+          for test_file in $(find plugins -name 'test_*.py' -not -path '*/__pycache__/*' | sort); do
+            echo "::group::$test_file"
+            (cd "$(dirname "$test_file")" && uv run --no-project --python 3.12 \
+              --with pytest --with numpy --with pillow --with scipy --with soundfile \
+              --with psutil --with librosa --with requests \
+              python -m pytest -q "$(basename "$test_file")") || status=1
+            echo "::endgroup::"
+          done
+          exit $status

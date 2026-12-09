@@ -47,8 +47,7 @@ action film or re-score of an existing cut also reads `references/cinematic-trai
 
 ## Commands
 
-`PY` = `uv run --no-project --python 3.12 --with numpy --with scipy --with librosa --with soundfile --with pyloudnorm
---with psutil --with torch --with transformers --with matplotlib python` (CPU torch is enough once indexed).
+`PY` = `uv run --no-project --python 3.12 --with numpy --with scipy --with librosa --with soundfile --with pyloudnorm --with psutil --with torch --with transformers --with matplotlib python` (CPU torch is enough once indexed).
 `NET` = `uv run --no-project --python 3.12 --with numpy --with psutil --with requests python`.
 Scripts live in `scripts/` next to this file; run them with absolute paths and never from a source sound folder.
 
@@ -74,7 +73,7 @@ Scripts live in `scripts/` next to this file; run them with absolute paths and n
   models sound good but come out different every call. Any licence is allowed:
   warn about `restricted`, `other` and `unknown` files, never drop them. Keep CC BY authors in the project's CREDITS.md; on X posts no credit reply, elsewhere credit them in the
   post or description (`sources.json`, field `credit`). A project's own sound rule wins.
-- Every visible event gets its own sound at its own frame, placed from the event time, within one frame.
+- Every visible event gets its own sound at its own frame, placed from the event time, within one frame. When placing CC0 mouse-click or `kits/ui-soft` WAVs directly in custom mix/FFmpeg scripts (outside `foley.py`), trim leading silence to `<= 2 ms` onset and lock cues to exact animation boundary timestamps.
 - No recording shared between two cues in a scene, and no one merged sound covering several actions; no filler
   sounds that no action makes. Only room tone and ambience run under everything. No reverb unless asked.
 - A repeat never sounds the same: new seed and the next pitch step, runs climb.

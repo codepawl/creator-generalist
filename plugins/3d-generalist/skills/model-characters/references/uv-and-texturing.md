@@ -1,6 +1,6 @@
 # Low-Poly UV Unwrapping & Hand-Painted / Pixel Texture Atlases
 
-This reference covers a complete UV unwrapping and unlit texture-atlas workflow (Parts 7–8), plus how to configure identical color-accurate shaders in **Blender**, **Three.js**, and **Crucible**.
+This reference covers a complete UV unwrapping and unlit texture-atlas workflow (Parts 7 to 8), plus how to configure identical color-accurate shaders in **Blender**, **Three.js**, and **Crucible**.
 
 <!-- skill-navigation:start -->
 ## Reading Map
@@ -28,8 +28,8 @@ The zone table below is skill guidance, not the series' layout. The series' shee
 | **Bottom-Right (`[0.5, 1.0] x [0.0, 0.5]`)** | `~25%` | **Limbs, Hands, Feet & Solid Swatches:** Skin knee/calf patch, sock/shoe sole & toe box, and a row of 3-step solid color swatches (`Highlight | Mid | Shadow`) for fast flat-face mapping. |
 
 ### Two-Pass Painting Strategy
-1. **Pass 1 — Flat Base Colors:** Block out solid rectangular color regions on the POT canvas for skin, hair, jacket, shorts, shoes, and a dedicated **dark shadow swatch** (for under-jaw, inside-collar, and under-skirt/shorts cavities).
-2. **Pass 2 — Gradients, Highlights &Painted Creases:**
+1. **Pass 1: Flat Base Colors:** Block out solid rectangular color regions on the POT canvas for skin, hair, jacket, shorts, shoes, and a dedicated **dark shadow swatch** (for under-jaw, inside-collar, and under-skirt/shorts cavities).
+2. **Pass 2: Gradients, Highlights &Painted Creases:**
    - Paint soft vertical gradients on the hair, face, and limbs (brighter at the top/front, darker toward joints and cuffs).
    - Paint crisp graphic details (collar stripes, shoe laces, knee blush/shadow, pocket seams) directly onto the projected UV rectangles.
 

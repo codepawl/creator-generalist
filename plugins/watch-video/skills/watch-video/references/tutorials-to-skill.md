@@ -1,6 +1,6 @@
 # From a tutorial channel to a checked skill
 
-Reading map: 1 Pick and fetch · 2 Distill · 3 Verify (required) · 4 Write the skill · 5 Prove it builds · 6 Checks.
+Reading map: 1 Pick and fetch, 2 Distill, 3 Verify (required), 4 Write the skill, 5 Prove it builds, 6 Checks.
 Use for "watch this whole channel and make a skill", "turn this playlist into a skill", or adding a channel to an existing skill.
 Steps 1 and 2 run in parallel workers; step 3 is never skipped.
 

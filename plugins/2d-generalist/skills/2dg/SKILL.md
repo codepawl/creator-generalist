@@ -1,8 +1,9 @@
 ---
 name: 2dg
-description: Start the 2d-generalist skill from a slash command, with an optional mode first and then the subject, for example "/2dg map the Silk Road with a true-scale timeline" or "/2dg archival-collage the 1929 crash in newspapers". With no request it shows the menu of modes.
+description: "Start the 2d-generalist skill from a slash command, with an optional mode first and then the subject, for example \"/2dg map the Silk Road with a true-scale timeline\" or \"/2dg archival-collage the 1929 crash in newspapers\". With no request it shows the menu of modes."
 argument-hint: "[vox-now|script|photos|map|chart-timeline|archival-collage|design|audit] <subject>"
 disable-model-invocation: true
+license: MIT
 ---
 
 # 2dg

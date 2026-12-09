@@ -136,7 +136,7 @@ Settled 2026-11-04 (second pass):
   s-sounds about 8-10 kHz; [V] Apple: sibilance 5-8 kHz female, 3-6 kHz male). On the cloned voice it cut 280 ms of
   60 s, max 30.8 to 27.5 dB. `deess: false` on a voice stem turns it off.
 - Voice chain: high-pass 80 Hz on voice stems ([R] tutorial consensus 80-100 Hz, above 120 Hz thins). No compressor
-  and no presence boost by default: ElevenLabs voices arrive level, and the owner prefers a soft top.
+  and no presence boost by default: ElevenLabs voices arrive level, and the owner prefers a soft top. Never stack `ffmpeg rubberband` pitch shifting onto an already `atempo`-stretched TTS file or chain consecutive `rubberband` passes on punch-ins, and never treat `mix.py --no-listen` LUFS/dBTP passes as proof against phase-vocoder metallic artifacts (2026-11-26: +3.5 semitone `rubberband` over `atempo=1.35` degraded voice quality despite 0 mix flags).
 - SFX against music: no source has numbers for trailers, explainers or games ([R] NHK: preferred dialogue over
   background 0-13 LU, mean 7). The house rule stays ours, calibrated on cues the owner did not hear: every cue +6 dB(A) over
   the ducked music. [R] Trailers get impact from contrast (a dip or silence before the hit), not raw level.

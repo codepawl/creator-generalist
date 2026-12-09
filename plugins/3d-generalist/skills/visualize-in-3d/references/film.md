@@ -21,6 +21,9 @@ leans on them most. Reading map: Pacing and text, Camera, Motion, Figures and pl
 
 - Every caption stays fully visible for at least 1.2 s + 0.07 s per character, with 0.3 s fades in and out. Compute
   shot lengths from the text the shot carries; a shot cut before its caption can be read is the most common fault.
+- For hardware/product showcase cuts, keep total pacing brisk (~20 to 28 s) and follow a clear visual escalation arc:
+  **standout detail hook -> full overview -> subsystem detail -> deeper internal macro -> opposite-angle overview -> climax resolve**.
+- Style lower-third captions as compact, subtle dark translucent bars (`width: max-content; white-space: nowrap`, crisp corner radius) rather than giant rounded white pills, and assert single-line rendered height in the capture script so no caption ever wraps into an orphan single word.
 - Cut hard between shots. Keep dips to black for real breaks in time (three or so in a three-minute film); a fade on
   every cut reads as sluggish and cheap.
 - Dates and places go in a short title line above the caption ("29 DEC 1945"), not inside the sentence.
@@ -35,6 +38,7 @@ leans on them most. Reading map: Pacing and text, Camera, Motion, Figures and pl
 - Move each camera on a smooth spline through three or more points, never a straight lerp between two. It is already
   moving at the cut (cut on motion, no ease from rest), carries a slight handheld drift, and looks from a hero angle:
   a low macro that tracks the action, an orbit, a crane that rises with what grows, a reveal that cranes down.
+- Keep a nonzero continuous baseline camera drift starting immediately at `t = 0.0 s`; never hold a frozen static opening.
 
 ## Motion
 
@@ -120,6 +124,7 @@ leans on them most. Reading map: Pacing and text, Camera, Motion, Figures and pl
 - A beat that shows one stage starts from that stage's camera preset (press its number key or click it in the
   stage bar), so the framing matches the app. Show one speed change on screen (2x or 5x, then back to 1x); the
   virtual clock still advances 1/30 s per frame and the app runs more simulation steps in it.
+- Encode social/web delivery MP4s strictly with limited-range `yuv420p` (`-pix_fmt yuv420p -color_range tv`, never `yuvj420p`) so platforms like X accept uploads on the first attempt without re-encoding failures.
 
 ## Checks
 

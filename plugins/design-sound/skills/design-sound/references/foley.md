@@ -10,6 +10,7 @@
 - [Size and distance maths](#size-and-distance-maths)
 - [Alignment](#alignment)
 - [Report](#report)
+- [Motion graphics weight](#motion-graphics-weight)
 - [What the owner rejected (carry into every render)](#what-the-owner-rejected-carry-into-every-render)
 - [Memes](#memes)
 - [UI kits (ui_kit.py)](#ui-kits-ui_kitpy)
@@ -106,6 +107,9 @@ One CSV row per event: `index, t, what, material, layers` (per layer: file, pitc
   quieter as more land together (1 over the square root of the crowd), so the texture follows the count. Mouse
   clicks, drags and drops in an on-screen code or UI view still get soft motion-graphics sounds; leaving them
   silent was the next note.
+- Cartoon war sounds (2026-12-09, a history Short): a falling-bomb whistle, synthesised or recorded, sounded like a
+  cartoon. A bomb drop gets at most a light, low-passed rush of air under the voice, ending on the blast; gun fire
+  and flak are real recordings, never pitched-up crack slices.
 
 ## Memes
 

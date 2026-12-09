@@ -16,7 +16,7 @@ Route for a stylized low-poly character (about 300 to 1,200 triangles) with an u
 2. **Block Out Separate Low-Poly Body Chunks.**
    Follow [modeling-and-topology.md](modeling-and-topology.md). Never sculpt or use high-density subdivisions. Build distinct anatomical chunks so clothing cuffs and hair layers create natural silhouette steps:
    - **Foot:** Cube (`bevel: 0`) + 2 vertical loop cuts; pull toe forward and sole flat on $Z=0$ (Blender) / $Y=0$ (Three.js/Crucible).
-   - **Leg:** 5-vertex open cylinder (caps deleted), 3–4 horizontal loops around the knee for clean deformation and knee-pad UV isolation, slight forward knee bend.
+   - **Leg:** 5-vertex open cylinder (caps deleted), 3 to 4 horizontal loops around the knee for clean deformation and knee-pad UV isolation, slight forward knee bend.
    - **Waist / Shorts:** Mirrored cube on centerline + `Bridge Edge Loops` (`bridge` op) to leg cuffs.
    - **Torso / Jacket:** Extruded mirrored cube with collar inset/extrude; **delete all internal cap faces** between mirrored halves and inside sleeve/neck openings.
    - **Arm & Mitten Hand:** 4-sided rotated arm tube with slight backward elbow bend; mitten hand from cube + 2 loop cuts + extruded thumb + `Merge at Center` (`collapse`) for crisp wedge fingertips.
@@ -38,7 +38,7 @@ Route for a stylized low-poly character (about 300 to 1,200 triangles) with an u
    - Choose **2D UV-Stepped Face Rig** (horizontal sprite strip of 6 expressions driven by bone Local Z with `Constant` stepped keyframes) or **3D Inset Eyes** (alpha cutout eye socket + recessed `eye_white` box + floating `iris.L`/`iris.R` planes between shell and sclera).
 
 5. **Animate & Validate (`check_character.py`).**
-   - For looping idle/walk cycles of length $N$ frames, copy Frame `1` to Frame `N+1`, render frames `1..N`, apply `Make Cyclic` F-modifiers, and offset secondary bones by 2–5 frames.
+   - For looping idle/walk cycles of length $N$ frames, copy Frame `1` to Frame `N+1`, render frames `1..N`, apply `Make Cyclic` F-modifiers, and offset secondary bones by 2 to 5 frames.
    - Run the validator on your exported `.glb` or `.recipe.json`:
      ```bash
      uv run --no-project {{SKILL_DIR}}/scripts/check_character.py character.glb --max-tris 1500

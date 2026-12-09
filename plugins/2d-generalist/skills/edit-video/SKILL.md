@@ -68,4 +68,5 @@ Long references open with a reading map. Find the exact entry, then read the who
   slideshow; replace each with a hard cut or one of the joins in `references/editing-craft.md`.
 - Measure the loudness of the export (`references/ffmpeg.md`, "Measure loudness") against the platform target.
 - Check duration, resolution, frame rate and codec with `ffprobe` against the platform limits.
+- Before uploading to YouTube, confirm any background music track is royalty-free or CC0 (never copyrighted tracks, which trigger YouTube Content ID blocks).
 - Say which paid or Studio-only features were used and which free fallback replaced them.

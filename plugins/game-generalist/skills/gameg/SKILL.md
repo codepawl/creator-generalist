@@ -1,8 +1,9 @@
 ---
 name: gameg
-description: Start the game-generalist skill from a slash command, with an optional mode first and then the idea, for example "/gameg prototype a lighthouse keeper who redirects ships with a beam" or "/gameg game a 3-minute browser arcade where you herd fireflies into jars". With no request it shows the menu of modes.
+description: "Start the game-generalist skill from a slash command, with an optional mode first and then the idea, for example \"/gameg prototype a lighthouse keeper who redirects ships with a beam\" or \"/gameg game a 3-minute browser arcade where you herd fireflies into jars\". With no request it shows the menu of modes."
 argument-hint: "[prototype|game|polish] <idea>"
 disable-model-invocation: true
+license: MIT
 ---
 
 # gameg

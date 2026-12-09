@@ -3,6 +3,7 @@
 <!-- skill-navigation:start -->
 ## Reading map
 
+- [Read a reference still before rebuilding it](#read-a-reference-still-before-rebuilding-it)
 - [Why measure first](#why-measure-first)
 - [1. Camera and depth](#1-camera-and-depth)
 - [2. Zoom tiles, one region at a time](#2-zoom-tiles-one-region-at-a-time)

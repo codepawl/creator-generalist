@@ -44,6 +44,7 @@ Names are current; the name the tutorial showed is in brackets.
    changes from idle to the hold pose.
 9. **Test by moving the hand, then scrub the switch frames one at a time.** Judge the contact frame, not the scrub: a
    scrub through a constraint switch always looks glitchy.
+10. **Runtime glTF/Crucible weapon grips:** compute the attach anchor from the sculpted hand mesh vertex centroid rather than donor skeleton bone origins (which can sit 6 to 10 cm behind inside gauntlets), and use real two-handed mocap clips instead of procedural wrist IK.
 
 ## 2. Blender (5.x)
 

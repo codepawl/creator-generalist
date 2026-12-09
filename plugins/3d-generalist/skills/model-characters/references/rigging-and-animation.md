@@ -1,6 +1,6 @@
 # Low-Poly Character Rigging, Weight Painting, Face/Eye Rigs & Animation
 
-This reference distills Parts 9 to 11 of a low-poly character series plus its eyes video and animation video—covering skeletal rigging, hard/flat weight painting, secondary hair/skirt bones, 2D UV-offset facial rigs, 3D inset low-poly eyes, and cyclic animation—and maps every technique across **Blender**, **Three.js**, and **Crucible**.
+This reference distills Parts 9 to 11 of a low-poly character series plus its eyes video and animation video, covering skeletal rigging, hard/flat weight painting, secondary hair/skirt bones, 2D UV-offset facial rigs, 3D inset low-poly eyes, and cyclic animation, and maps every technique across **Blender**, **Three.js**, and **Crucible**.
 
 <!-- skill-navigation:start -->
 ## Reading Map
@@ -52,7 +52,7 @@ This reference distills Parts 9 to 11 of a low-poly character series plus its ey
    - *Why:* Both Blender's `Generate Rig` IK solver and `Crucible` `motion.ik` (`jointAxisProblems: ["straight-chain", "knee-bends-backward"]`) use the rest-pose bend angle to determine which way the limb folds.
 5. **Apply Transforms Before Binding:**
    - The series keeps the Mirror modifiers on the limbs and binds with `Ctrl+P -> With Automatic Weights` (Part 9). Applying them first is skill guidance for engine export (glTF needs real geometry). Run `Ctrl+A -> All Transforms` before binding and apply mirrors before exporting.
-   - If you tweak meta-rig bone positions later in Blender, click **`Re-Generate Rig`**—your existing mesh bindings and weight paints are preserved.
+   - If you tweak meta-rig bone positions later in Blender, click **`Re-Generate Rig`**, your existing mesh bindings and weight paints are preserved.
 
 ---
 
@@ -105,7 +105,7 @@ Many retro/anime low-poly characters use a **2D texture sprite-sheet swap** for 
 6. **Bone Driver:**
    - Add two small non-deforming bones in front of the head: `eye_control` and `mouth_control` (parented to `DEF-spine.006`, with **`Bone Roll = 0 deg`**).
    - Add a **`Limit Location` constraint** (`Owner: Local Space`, `Min/Max X = 0`, `Min/Max Y = 0`, `Min Z = 0`, `Max Z` = the bone's Z when the last face shows, 0.35 is only an example; the series copies that value from the move panel).
-   - Add a **Driver** on the Shader `Value` node: `Type = Scripted Expression`, Variable `var` = `Armature / eye_control / Z Location / Local Space`, Expression = `var * 15` (so sliding the bone up $0\text{–}0.35\text{ m}$ steps through faces `0..5`).
+   - Add a **Driver** on the Shader `Value` node: `Type = Scripted Expression`, Variable `var` = `Armature / eye_control / Z Location / Local Space`, Expression = `var * 15` (so sliding the bone up $0\text{, }0.35\text{ m}$ steps through faces `0..5`).
 
 #### B. Three.js (`texture.offset.x` Stepped Controller)
 In Three.js, clone the texture descriptor for the `eyes` and `mouth` materials (they share the underlying GPU image) and step `offset.x` using `Math.floor`:
@@ -131,14 +131,14 @@ When a character needs smooth 360-degree eye-tracking (pupils looking left/right
    Face Shell (Alpha Cutout Socket)  -->  Floating Iris Plane  -->  Recessed Eye-White Box
 ```
 
-1. **Layer 1 — Face Shell with Alpha Cutout Eye Socket:**
+1. **Layer 1: Face Shell with Alpha Cutout Eye Socket:**
    - Erase the sclera (eye white) and iris pixels inside the eye shape on the face texture so the eye opening has **transparent alpha (`A = 0`)**, while keeping the eyelashes/eyelid border opaque (`A = 1`).
    - Paint the isolated left and right irises onto a free corner of the same texture atlas (also with transparent background).
    - Set material Alpha Mode to `Alpha Clip` / `Mask` (`alphaCutoff: 0.5`).
-2. **Layer 2 — Recessed Sclera (`eye_white` Box):**
+2. **Layer 2: Recessed Sclera (`eye_white` Box):**
    - In Edit Mode on the face mesh, select the polygons covering the eyes, **Duplicate (`Shift+D`)**, and **Separate (`P -> Selection`)** into a new object `eye_white`.
    - Push `eye_white` backward into the head, extrude it, delete the front faces and `F` fill the edge gap, and map its UVs to pure white pixels on the atlas. Then slide it forward until it clips and back a hair, so it sits almost flush behind the cutout (eyes video). The series gives no millimetre value.
-3. **Layer 3 — Floating Iris Planes (`iris.L` & `iris.R`):**
+3. **Layer 3: Floating Iris Planes (`iris.L` & `iris.R`):**
    - Duplicate the eye socket polygons again (`Shift+D`, `P -> Selection`), position them **halfway between the outer Face Shell and the back `eye_white` wall**, and unwrap them to the isolated iris sprites on the atlas.
    - **Critical Edge-Slide Step (`GG`):** Turn **OFF** X-Axis Mirror, and use **Edge Slide (`G -> G`)** to shrink the outer border of each iris plane inward so the quad tightly hugs the painted iris circle. *Why:* If the iris quad stays large, sliding the iris toward the nose or temple will clip the quad corners right through the side of the face!
    - Separate `iris.L` and `iris.R` and bind them `100%` (with `Auto Normalize` ON) to `i.L` and `i.R` bones: bone in front of the eye pointing straight out, `Roll = 0`, parented to the head bone (`DEF-spine.006` on Rigify, `head` otherwise), made once and `Symmetrize`d. Bind with `Ctrl+P -> Armature Deform with Empty Groups`, then the Gradient tool. Pose with `Local` orientation and `Individual Origins`, otherwise the alignment work is lost.
@@ -150,13 +150,13 @@ When a character needs smooth 360-degree eye-tracking (pupils looking left/right
 
 ### 5.1 Viewport Performance Setup
 - Before animating in Blender `EEVEE`, disable `Shadows` and `Raytracing` in Render Properties so the viewport runs at locked 30/60 FPS.
-- Set Frame Rate to **`30 FPS`** (or `12–15 FPS` stepped for a choppy PS1/stop-motion feel).
+- Set Frame Rate to **`30 FPS`** (or `12 to 15 FPS` stepped for a choppy PS1/stop-motion feel).
 
 ### 5.2 Seamless Looping Recipe (`Frame N+1` Rule)
 For an $N$-frame loop (e.g., $25$ frames, Timeline `Start = 1, End = 25`):
 1. Pose the character at **Frame `1`**, select **ALL** rig controls (`A`), and insert keyframes (`I`).
-2. Copy Frame `1` keyframes (`Ctrl+C`) and paste them at **Frame `N + 1` (`Frame 26`)**—one frame past the timeline end—so Frame `25` and Frame `1` never duplicate the same pose on loop wrap!
-3. Pose the opposite extreme (e.g., breathing exhale / lowest hip bob) at the midpoint **Frame `13–14`**.
+2. Copy Frame `1` keyframes (`Ctrl+C`) and paste them at **Frame `N + 1` (`Frame 26`)**, one frame past the timeline end, so Frame `25` and Frame `1` never duplicate the same pose on loop wrap!
+3. Pose the opposite extreme (e.g., breathing exhale / lowest hip bob) at the midpoint **Frame `13 to 14`**.
 4. Open the **Graph Editor**, select all channels (`A`), press **`Shift+E -> Make Cyclic (F-Modifier)`**, and set handle types to **`V -> Automatic`** so curves flow seamlessly across the loop boundary.
 
 ### 5.3 Overlapping Action & Amplitude Scaling

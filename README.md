@@ -155,6 +155,7 @@ npx skills add codepawl/creator-generalist
    - `plugins/3d-generalist/skills/sculpt-models`
    - `plugins/3d-generalist/skills/visualize-in-3d`
    - `plugins/3d-generalist/skills/make-pixel-splats`
+   - `plugins/3d-generalist/skills/render-3d-as-anything`
    - `plugins/3d-generalist/skills/build-house-from-plan`
    - `plugins/3d-generalist/skills/build-minecraft-model-from-image`
    - `plugins/2d-generalist/skills/draw-and-paint-art`

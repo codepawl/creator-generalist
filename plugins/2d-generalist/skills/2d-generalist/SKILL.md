@@ -22,7 +22,7 @@ Before building a look, pick the named technique instead of brute force: the 3D 
 | `chart-timeline` | Pre-drawn ruler timelines, 2D/3D bar/line graphs, dot-matrix repeaters, waveforms | [`references/charts-timelines-and-data.md`](references/charts-timelines-and-data.md) |
 | `vox-now` | The current Vox explainer look, measured: footage-led, 60-75% empty frames, still holds, hard cuts every 1.5-3 s, 3 inks, lemon line-box highlight. Read first when asked to "look like Vox" | [`references/vox-modern-measured.md`](references/vox-modern-measured.md) |
 | `photos` | Find real photos, scans, cut-outs and documents online, pick from a numbered sheet, rework into the piece's look, credits | [`references/real-images.md`](references/real-images.md) |
-| `archival-collage` | Dual highlighters, newspaper push, 2.5D parallax; torn borders, flicker and slide projector as stylised options (not seen in measured Vox) | [`references/archival-collage-and-camera.md`](references/archival-collage-and-camera.md); highlighters and torn borders in [`references/vox-psychology-and-design.md`](references/vox-psychology-and-design.md) §3 and §6 |
+| `archival-collage` | Desk collage of torn archival prints with red pen and highlighter, and its measured camera (history stories, §7); dual highlighters, newspaper push, 2.5D parallax; flicker and slide projector as stylised options | [`references/archival-collage-and-camera.md`](references/archival-collage-and-camera.md); highlighters and torn borders in [`references/vox-psychology-and-design.md`](references/vox-psychology-and-design.md) §3 and §6 |
 | `thumbnail` | Vector thumbnails in Inkscape, brand logos as sticker outlines with soft shadows | [`references/inkscape-thumbnails-and-logos.md`](references/inkscape-thumbnails-and-logos.md) |
 | `texture-look` | Grain, paper, halftone, dither, CRT, VHS, colour misregistration, engraving, boil, flat shading, stacked shadows and glows, colour split | [`references/textures-retro-and-shading.md`](references/textures-retro-and-shading.md) |
 | `fx-type` | Goo, smoke, fire, liquid, rain, loops, infinite zoom, kaleidoscopes, mattes, transitions, kinetic type, graphics into footage | [`references/2d-fx-type-and-compositing.md`](references/2d-fx-type-and-compositing.md); drawn FX blended into 3D shots: the 3D skill's `references/hybrid-2d-3d-fx.md` |
@@ -68,5 +68,6 @@ Craft skills for single steps: `draw-and-paint-art` (drawing, figures, painting 
 
 - Toolchain audit: [`scripts/check_vox_toolchain.py`](scripts/check_vox_toolchain.py)
 - Texture SVG and palette generator (dot grid, cross grid, diagonal hatch, paper grain, palettes JSON): [`scripts/generate_vox_assets.py`](scripts/generate_vox_assets.py)
+- Cut a subject out of a print for a 2.5D layer, hole filled: [`scripts/cut_layer.py`](scripts/cut_layer.py)
 - Recipe validator: [`scripts/validate_vox_recipe.py`](scripts/validate_vox_recipe.py)
 - Unit tests: [`scripts/test_vox_skill.py`](scripts/test_vox_skill.py)

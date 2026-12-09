@@ -1,8 +1,9 @@
 ---
 name: 3dg
-description: Start the 3d-generalist skill from a slash command, with an optional mode first and then the subject, for example "/3dg cutaway muddy puddle to village well" or "/3dg story porta-potty in a windstorm". With no request it shows the menu of modes.
+description: "Start the 3d-generalist skill from a slash command, with an optional mode first and then the subject, for example \"/3dg cutaway muddy puddle to village well\" or \"/3dg story porta-potty in a windstorm\". With no request it shows the menu of modes."
 argument-hint: "[cutaway|story|world|character|asset] <subject>"
 disable-model-invocation: true
+license: MIT
 ---
 
 # 3dg

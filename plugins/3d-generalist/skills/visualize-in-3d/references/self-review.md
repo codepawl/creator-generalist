@@ -112,6 +112,7 @@ Interactive apps, dashboards and their films.
 - Too many controls on an interactive page: panels in several corners, labels on every object at once, controls over
   the subject. Use one dock at the bottom, one menu open at a time, and labels only for the current step. A phone card
   must leave the subject in view.
+- Surface or silkscreen text painted onto a 3D board, wall, or plate overlaps 3D modules, traces/wires, border frames, or sibling labels: export all surface label and drawn-frame world bounds from the single layout source and enforce an automated collision check against modules, wires, frames, and sibling labels before rendering.
 - A cut that leaves part of the scene standing: a custom ShaderMaterial ignores `clippingPlanes` unless its shaders
   include the clipping_planes chunks. Shoot every cut view and look for water, sky domes or effects left in front of
   the section.
