@@ -318,23 +318,40 @@ action, still in the paper look:
   shadow offset of about 12 % of the plane width. A number ("353 planes") gets a second, wider wave of smaller
   planes. Keep the paths above the caption band.
 - Explosions tear the photo open where the ship is: a hole in the print with an irregular torn outline, a charred
-  dark inside, a thin cream fibre rim (`feTurbulence` displacement), and a few pointed flame tongues that rise from
-  the lower part of the hole and burn down to embers over about 2 s. Pieces of the photo itself (the print clipped to
-  wedges around the hole) fly out over 0.5 s, spin, drop a shadow, land and stay. Only one piece in six or seven
-  shows its cream back. A brief pale flash (under 0.1 s) and a soot gradient around the hole finish it.
+  dark inside, a thin cream fibre rim (`feTurbulence` displacement) and a scorched brown band outside it. Pieces of
+  the photo itself (the print clipped to wedges around the hole) fly out over 0.5 s, spin, drop a shadow, land and
+  stay. About one piece in five shows its cream back. A soft radial flash (0.1 to 0.18 s, on most hits, never a flat
+  disc) and a soot gradient around the hole finish it.
+- Fire is rare and restrained. A user called flat flame tongues in every hole fake and said fire should not show
+  every time. Pick the fire per hit from its seed: about half the hits only smoulder (an orange burning edge creeps
+  round the hole and goes out, the way paper burns), a quarter carry a few small soft flames, the rest are char
+  only. Draw flames as narrow teardrops with a vertical gradient (pale yellow base to transparent red tip), blurred,
+  broken up by turbulence and added with `screen`, never as flat three-colour fills. Force flames only on the hit the
+  story needs burning.
+- Random details never repeat. A user noted that fire and tears are random by nature, so no two may look alike.
+  Draw every random choice (corner count, outline harmonics, stretch and tilt of the hole, shard sizes and flight,
+  flame count, flicker rate, flash) from a hashed random of the seed, such as `fract(sin(seed * 127.1 + i * 311.7) *
+  43758.5)`. A sum of sines is smooth in the seed, so neighbouring seeds drew the same shapes. Seeding a flicker as
+  `seed + step` made seed 52 replay seed 51 one step late: multiply the seed before adding the step.
   A user rejected stuck-on bursts and asked for ships that tear the photo open at random spots, and Vox's own collage videos
   show violence only with archival stills and red map marks, so the tear is this pack's own design.
 - The outline is the whole read. Corners that alternate long and short draw a star, and a frame check called it a
   sticker. Use about 28 corners, each with its own reach (0.75 to 1.0 of the radius) plus a slow 3 and 5 lobe
-  wobble around the ring. Flames drawn as concentric star polygons read as a sunburst. Ellipses read as beads, and a
-  strong blur or a large displacement posterises them. Draw quadratic tongues of varied height.
+  wobble around the ring. Flames drawn as concentric star polygons read as a sunburst, and ellipses read as beads.
 - Size the hole on screen: at least about 150 px across on a 1080 frame, larger on the hook. A 70 px hole read
   as a sticker at preview size. Smoke is soft: torn grey puffs blurred by about 1.5 % of the radius, not flat
   discs. Smoke tone follows the photo (pale on dark, mid grey on light). Step flames and smoke on twos (12 fps).
 - Read the photo on a grid first and put the hole on a hull, not on smoke the photo already shows.
+- Every ship, plane and person print is the one it names, photographed in the period. A grid of eight battleships
+  used one Arizona photo eight times, and the hero Arizona was a 1930 photo taken before her rebuild, with the wrong
+  masts for 1941. A user asked for sources nobody can pick holes in. Take the lead photo of each ship's Wikipedia
+  article or a dated NHHC, NARA or Navy photo from Commons, check its date against refits (Kaga before 1935 had three
+  flight decks), record the exact file in the bake script and the credits, and order the grid so the prints that sink
+  are the ships that sank.
 - A count of losses is a grid of small prints of the ship, not a typed list: eight battleship prints land in a fast
   run, each tears in a chain 0.07 s apart, and the sunk ones heel over 30 degrees or more, drop, shrink by about
-  15 % and darken. A tilt of 15 degrees and a light tint read as "damaged", not "sinking".
+  15 % and darken. A tilt of 15 degrees and a light tint read as "damaged", not "sinking". Darken only the photo
+  inside the paper border: a whole sheet darkened read as a stray dark slab.
 - One blast gets its own layered sound at its frame (C6).
 
 ### C5b. No empty meaningful moment
@@ -357,9 +374,17 @@ paper, Japan won" even though the claim turns out false: show the claim, then an
   running text.
 - Real people fill gaps and carry the story: the commanders and the people the voice names, as public-domain
   portraits from Wikimedia Commons, cut out as prints that slide in on their line. A solo portrait reads; a group
-  photo did not read as one person at 200 px. Desk props of the period (a fountain pen, a ruler) sit on the desk
-  layer and turn with it in a join, so they never slide on their own.
-- Keep every stamp, tag and calendar above the caption band in the last frame of its beat.
+  photo did not read as one person at 200 px.
+- A desk prop (a fountain pen, a ruler) belongs to one scene and lies on the board beside that scene's prints, so it
+  moves and scales with the camera. A pen pinned to the screen showed in every scene and through every zoom, and a
+  user called it irrational. Keep it whole in frame and off the papers.
+- Ink stays on paper. A user pointed out that a pen ring or ink mark past the paper edge stains the desk, which
+  nobody draws on. Clip every pen line, ring and highlighter to the paper area of the sheet it was drawn on, size
+  rings to fit inside it, and put a stamp wholly on one sheet.
+- Keep every stamp, tag and calendar above the caption band in the last frame of its beat, and bring it in from the
+  side, not up through the captions. A tear-off calendar tears a fixed number of leaves (about 14) at ease-in times,
+  each taking a clump of days, keeps at most three in the air, and draws every leaf from its tear until it has left
+  the frame. Leaves derived per frame from a rounded day count popped in and out and doubled.
 
 ### C6. Sound for the collage
 
