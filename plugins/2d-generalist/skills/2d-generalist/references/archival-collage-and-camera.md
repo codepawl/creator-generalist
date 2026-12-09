@@ -323,7 +323,8 @@ action, still in the paper look:
   Draw it dark with a cream scissor rim, in the print's own coordinates so it lands on the hull. The defenders fire
   back in the sky layer: tracer streams (rows of cut orange paper slivers, about 40 by 12 px at 1080 width, racing up
   a line from the frame edge toward the planes) and flak bursts (dark torn paper puffs with a small orange torn core
-  for 0.2 s, spreading, then shrinking away over about 1.3 s).
+  for 0.2 s, spreading, then shrinking away within about 0.7 s). Flak is gone when its planes leave the frame: puffs
+  that hang on an empty sky read as leftover stickers. Size flak to the planes it surrounds, never twice their size.
 - Smoke, flak, tracers, ash and bombs are paper too. A user asked for them in the same collage look as the prints.
   Cut each from a torn outline (the hole generator, not a star: alternating corners read as cogs), fill it opaque with
   paper grain multiplied in, edge it with a thin pale rim and a cast shadow, and step it on twos. No blur, no glow,
@@ -372,8 +373,12 @@ action, still in the paper look:
   brings back the grey blobs. Bombs, tears and smoke roots stay in print coordinates so they land on the hull. Use
   depth only in shots whose camera moves, and never add idle floating layers to a still hold. Check the first frame of
   each shot: a near layer at a 1.3 start zoom scales past 1.4 and can push sprites off the frame.
-- One blast gets its own layered sound at its frame (C6), each bomb a whistle over its drop, each tracer stream a fast
-  run of small gun cracks and each flak burst a dull, low-passed pop.
+- One blast gets its own layered sound at its frame (C6), each bomb a whistle, each tracer stream a fast run of small
+  gun cracks and each flak burst a dull, low-passed pop. The whistle is loud and long. A user asked for it big: 0.4 to
+  0.9 s, ending on the blast, so it starts before the bomb is drawn, gliding down from about 2.4 kHz to 1 kHz (a band a
+  phone plays) at about 4 to 11 dB over the voice. Blasts less than 0.5 s apart get short boom and rumble tails, and a
+  long engine or swarm rumble under them is high-passed at about 300 Hz. Otherwise the lows stack into one wash, and
+  every cue after it is flagged weak on a phone.
 
 ### C5b. No empty meaningful moment
 
