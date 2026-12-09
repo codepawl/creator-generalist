@@ -320,7 +320,10 @@ action, still in the paper look:
 - An attack shows both sides firing. A user asked where the bombs and the gunfire were in an attack with planes and
   tears. Drop a cut-out bomb onto every tear the planes cause: seen from above it shrinks from about 2.6 to 0.6 times
   its size over 0.2 to 0.3 s, accelerating, while its shadow slides in under it, and it lands on the blast frame.
-  Draw it dark with a cream scissor rim, in the print's own coordinates so it lands on the hull. The defenders fire
+  The bomb is a real photo, never drawn: a user called the drawn bomb ugly and fake. Cut a museum photo of the
+  period bomb (OpenCV GrabCut from its box, since grey paint shades from white to black and no threshold holds;
+  then drop warm wood pixels of the stand), turn it nose down, and give it a cream rim. An ordnance manual plate
+  reads as a diagram, not a bomb. Place it in the print's own coordinates so it lands on the hull. The defenders fire
   back in the sky layer: tracer streams (rows of cut orange paper slivers, about 40 by 12 px at 1080 width, racing up
   a line from the frame edge toward the planes) and flak bursts (dark torn paper puffs with a small orange torn core
   for 0.2 s, spreading, then shrinking away within about 0.7 s). Flak is gone when its planes leave the frame: puffs
@@ -330,11 +333,18 @@ action, still in the paper look:
   paper grain multiplied in, edge it with a thin pale rim and a cast shadow, and step it on twos. No blur, no glow,
   no `screen` blend: a blurred puff read as a grey blob, a glowing dash as a laser, a flat orange disc as a sticker.
   Paper never fades out, so end each piece by shrinking it as it drifts.
-- Explosions tear the photo open where the ship is: a hole in the print with an irregular torn outline, a charred
-  dark inside, a thin cream fibre rim (`feTurbulence` displacement) and a scorched brown band outside it. Pieces of
+- Explosions tear the photo open where the ship is: a real hole in the print with an irregular torn outline, a thin
+  cream fibre rim (`feTurbulence` displacement) and a scorched brown band outside it. A user asked why a blast
+  "through the paper" did not go through: a dark fill only paints a hole. Cut the print itself with a CSS mask (an
+  SVG data URI with the hole polygon and the same fibre filter as the rims, so edge and rim line up), so the desk or
+  the print beneath shows, and lay a soft shadow of the torn edge inside the hole for depth. Pieces of
   the photo itself (the print clipped to wedges around the hole) fly out over 0.5 s, spin, drop a shadow, land and
   stay. About one piece in five shows its cream back. A soft radial flash (0.1 to 0.18 s, on most hits, never a flat
   disc) and a soot gradient around the hole finish it.
+- Blasts come in kinds, and neighbours differ. A user found the same blast every time boring. Mix three: a tear
+  (shards fly), a burn (no shards: the hole eats outward from a pinprick over about 0.9 s behind a glowing edge),
+  and a plume (a real burst photo, cut by brightness inside a torn oval, pops up out of the hole and sinks back).
+  Assign them by hand so no two hits in a row share a kind.
 - Fire is rare and restrained. A user called flat flame tongues in every hole fake and said fire should not show
   every time. Pick the fire per hit from its seed: about half the hits only smoulder (an orange burning edge creeps
   round the hole and goes out, the way paper burns), a quarter carry a few small soft flames, the rest are char
