@@ -321,9 +321,14 @@ action, still in the paper look:
   tears. Drop a cut-out bomb onto every tear the planes cause: seen from above it shrinks from about 2.6 to 0.6 times
   its size over 0.2 to 0.3 s, accelerating, while its shadow slides in under it, and it lands on the blast frame.
   Draw it dark with a cream scissor rim, in the print's own coordinates so it lands on the hull. The defenders fire
-  back in screen space: tracer streams (short glowing dashes on a line from the frame edge toward the planes) and flak
-  bursts (small dark torn puffs with crisp edges, a soft radial glow at the heart for 0.15 s, then spreading and
-  thinning over about 1.3 s). A flak flash drawn as a flat orange disc read as a sticker.
+  back in the sky layer: tracer streams (rows of cut orange paper slivers, about 40 by 12 px at 1080 width, racing up
+  a line from the frame edge toward the planes) and flak bursts (dark torn paper puffs with a small orange torn core
+  for 0.2 s, spreading, then shrinking away over about 1.3 s).
+- Smoke, flak, tracers, ash and bombs are paper too. A user asked for them in the same collage look as the prints.
+  Cut each from a torn outline (the hole generator, not a star: alternating corners read as cogs), fill it opaque with
+  paper grain multiplied in, edge it with a thin pale rim and a cast shadow, and step it on twos. No blur, no glow,
+  no `screen` blend: a blurred puff read as a grey blob, a glowing dash as a laser, a flat orange disc as a sticker.
+  Paper never fades out, so end each piece by shrinking it as it drifts.
 - Explosions tear the photo open where the ship is: a hole in the print with an irregular torn outline, a charred
   dark inside, a thin cream fibre rim (`feTurbulence` displacement) and a scorched brown band outside it. Pieces of
   the photo itself (the print clipped to wedges around the hole) fly out over 0.5 s, spin, drop a shadow, land and
@@ -346,8 +351,8 @@ action, still in the paper look:
   sticker. Use about 28 corners, each with its own reach (0.75 to 1.0 of the radius) plus a slow 3 and 5 lobe
   wobble around the ring. Flames drawn as concentric star polygons read as a sunburst, and ellipses read as beads.
 - Size the hole on screen: at least about 150 px across on a 1080 frame, larger on the hook. A 70 px hole read
-  as a sticker at preview size. Smoke is soft: torn grey puffs blurred by about 1.5 % of the radius, not flat
-  discs. Smoke tone follows the photo (pale on dark, mid grey on light). Step flames and smoke on twos (12 fps).
+  as a sticker at preview size. Smoke tone follows the photo (pale on dark, mid grey on light). Step flames and
+  smoke on twos (12 fps).
 - Read the photo on a grid first and put the hole on a hull, not on smoke the photo already shows.
 - Every ship, plane and person print is the one it names, photographed in the period. A grid of eight battleships
   used one Arizona photo eight times, and the hero Arizona was a 1930 photo taken before her rebuild, with the wrong
@@ -359,6 +364,14 @@ action, still in the paper look:
   run, each tears in a chain 0.07 s apart, and the sunk ones heel over 30 degrees or more, drop, shrink by about
   15 % and darken. A tilt of 15 degrees and a light tint read as "damaged", not "sinking". Darken only the photo
   inside the paper border: a whole sheet darkened read as a stray dark slab.
+- Parallax sells the depth of an attack while the camera moves. A user asked for parallax and stronger technique.
+  Give the shot's camera to depth layers: a layer at depth d scales by (zoom now / zoom at anchor)^d and slides d
+  times the board's slide, and shows exactly as laid out at its anchor time, so place its children for that moment.
+  The sky (planes with the flak and tracers around them, one layer per formation, anchored mid-pass) sits at about
+  1.3. A few charred paper ash flakes sit nearer, at about 1.7, crisp, never blurred: a blurred depth-of-field layer
+  brings back the grey blobs. Bombs, tears and smoke roots stay in print coordinates so they land on the hull. Use
+  depth only in shots whose camera moves, and never add idle floating layers to a still hold. Check the first frame of
+  each shot: a near layer at a 1.3 start zoom scales past 1.4 and can push sprites off the frame.
 - One blast gets its own layered sound at its frame (C6), each bomb a whistle over its drop, each tracer stream a fast
   run of small gun cracks and each flak burst a dull, low-passed pop.
 
