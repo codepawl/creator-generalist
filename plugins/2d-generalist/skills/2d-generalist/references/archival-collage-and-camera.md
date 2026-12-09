@@ -373,6 +373,11 @@ action, still in the paper look:
   brings back the grey blobs. Bombs, tears and smoke roots stay in print coordinates so they land on the hull. Use
   depth only in shots whose camera moves, and never add idle floating layers to a still hold. Check the first frame of
   each shot: a near layer at a 1.3 start zoom scales past 1.4 and can push sprites off the frame.
+- Finish the whole cut with one full-frame look under the captions: a user shown an old archive print, newsprint
+  halftone and desk-lamp light picked the archive print. It is a warm soft-light paper tone (about 30 %), a soft
+  vignette, grain multiplied in and re-seeded on twos, and a few dust specks and the odd hair that live a few frames
+  at random places. No gate weave and no exposure flicker: both read as shake. Show such looks side by side on the
+  same seconds, since one dark-desk thumbnail hides the difference.
 - One blast gets its own layered sound at its frame (C6), each bomb a whistle, each tracer stream a burst of machine
   gun fire and each flak burst a dull, low-passed gun shot. Use real recordings of each: a whistle synthesized by code
   and gun fire built from pitched-up crack slices sounded fake to a user, who asked to drop them. Pick period-right
