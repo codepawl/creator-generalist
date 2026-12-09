@@ -317,6 +317,13 @@ action, still in the paper look:
   formation (3 planes, each trailing the leader by 0.1 to 0.2 s), nose along the heading, a slight bank, and a
   shadow offset of about 12 % of the plane width. A number ("353 planes") gets a second, wider wave of smaller
   planes. Keep the paths above the caption band.
+- An attack shows both sides firing. A user asked where the bombs and the gunfire were in an attack with planes and
+  tears. Drop a cut-out bomb onto every tear the planes cause: seen from above it shrinks from about 2.6 to 0.6 times
+  its size over 0.2 to 0.3 s, accelerating, while its shadow slides in under it, and it lands on the blast frame.
+  Draw it dark with a cream scissor rim, in the print's own coordinates so it lands on the hull. The defenders fire
+  back in screen space: tracer streams (short glowing dashes on a line from the frame edge toward the planes) and flak
+  bursts (small dark torn puffs with crisp edges, a soft radial glow at the heart for 0.15 s, then spreading and
+  thinning over about 1.3 s). A flak flash drawn as a flat orange disc read as a sticker.
 - Explosions tear the photo open where the ship is: a hole in the print with an irregular torn outline, a charred
   dark inside, a thin cream fibre rim (`feTurbulence` displacement) and a scorched brown band outside it. Pieces of
   the photo itself (the print clipped to wedges around the hole) fly out over 0.5 s, spin, drop a shadow, land and
@@ -352,7 +359,8 @@ action, still in the paper look:
   run, each tears in a chain 0.07 s apart, and the sunk ones heel over 30 degrees or more, drop, shrink by about
   15 % and darken. A tilt of 15 degrees and a light tint read as "damaged", not "sinking". Darken only the photo
   inside the paper border: a whole sheet darkened read as a stray dark slab.
-- One blast gets its own layered sound at its frame (C6).
+- One blast gets its own layered sound at its frame (C6), each bomb a whistle over its drop, each tracer stream a fast
+  run of small gun cracks and each flak burst a dull, low-passed pop.
 
 ### C5b. No empty meaningful moment
 
@@ -379,7 +387,8 @@ paper, Japan won" even though the claim turns out false: show the claim, then an
   photo did not read as one person at 200 px.
 - A desk prop (a fountain pen, a ruler) belongs to one scene and lies on the board beside that scene's prints, so it
   moves and scales with the camera. A pen pinned to the screen showed in every scene and through every zoom, and a
-  user called it irrational. Keep it whole in frame and off the papers.
+  user called it irrational. Keep it whole in frame and off the papers, and give it a colour that stands off the desk:
+  a black pen on a dark desk disappeared. A red pen beside red rings also says who drew them.
 - Ink stays on paper. A user pointed out that a pen ring or ink mark past the paper edge stains the desk, which
   nobody draws on. Clip every pen line, ring and highlighter to the paper area of the sheet it was drawn on, size
   rings to fit inside it, and put a stamp wholly on one sheet.
