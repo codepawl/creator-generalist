@@ -407,7 +407,10 @@ paper, Japan won" even though the claim turns out false: show the claim, then an
   running text.
 - Real people fill gaps and carry the story: the commanders and the people the voice names, as public-domain
   portraits from Wikimedia Commons, cut out as prints that slide in on their line. A solo portrait reads; a group
-  photo did not read as one person at 200 px.
+  photo did not read as one person at 200 px. The viewer knows only what the voice says and the screen shows, so a
+  face needs its name: a small typed slip under the print (name, and a two- or three-word role when the voice does
+  not give it), kept clear of the captions through the camera move. When the voice names a country, not a person,
+  show its flag on the word: a user could not tell who an unnamed admiral was on "for Japan".
 - A desk prop (a fountain pen, a ruler) belongs to one scene and lies on the board beside that scene's prints, so it
   moves and scales with the camera. A pen pinned to the screen showed in every scene and through every zoom, and a
   user called it irrational. Keep it whole in frame and off the papers, and give it a colour that stands off the desk:
