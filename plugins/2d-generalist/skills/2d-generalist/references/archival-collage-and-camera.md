@@ -401,6 +401,12 @@ paper, Japan won" even though the claim turns out false: show the claim, then an
   ensign was the navy's flag, never the national one. The US flag of 1941 and 1942 has 48 stars. Never draw on a national flag, never strike it through, and never
   invent a variant. A user rejected a struck-out flag as made-up and asked for the real flag. To answer a false claim,
   slide the flag out and show the evidence that refutes it.
+- Pick the pen mark by what it means, and vary it across the cut. A user found a cut with eight rings and one arrow
+  samey. Use the ring for "this one" at most twice. Use an X for a target or a loss (a run of X marks on the ships
+  sunk in the payoff), and a pressed dot where a route starts. Point at a small spot on a big map with a curved arrow
+  from empty paper. Put a question mark on a wrong guess, tally strokes for a count (one per item, as each is hit),
+  a dashed box round something left untouched, and a highlighter on printed labels. Count the marks per kind before
+  the preview: no kind more than three times unless it is a deliberate run. Never draw on a national flag.
 - Prefer an object to text. A user asked for as little text as possible and for objects that show the idea instead.
   Show a count as repeated prints, a delay as a tear-off calendar whose leaves fly off, a
   verdict as a red rubber stamp that lands with an overshoot, a person as their portrait. Keep captions as the only
