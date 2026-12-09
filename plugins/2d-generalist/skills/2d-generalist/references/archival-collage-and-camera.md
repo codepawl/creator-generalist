@@ -322,6 +322,10 @@ action, still in the paper look:
   an overshoot (`Easing.back`, 0.25 s), holds about 1 s and shrinks away. Smoke is torn grey paper puffs that rise,
   drift with the wind and thin out. Step bursts and smoke on twos (12 fps), like stop-motion cut-outs. Planes
   glide smoothly. Place bursts on hulls, not on smoke the photo already shows (read the photo first on a grid).
+- Size the burst on screen, not on the sheet: at least about 70 px wide on a 1080 frame. Bursts of 40 px with
+  many thin spikes read as clip-art stars. Use 7 or 8 chunky spikes and a cream rim about 9 % of the radius.
+  Smoke tone follows the photo: pale puffs on a dark photo, mid grey on a light one. Dark puffs on a dark photo
+  did not show at all.
 - One burst gets one blast sound at its frame; a run of bursts gets a run of different blasts.
 
 ### C5b. No empty meaningful moment
@@ -334,7 +338,9 @@ paper, Japan won" even though the claim turns out false: show the claim, then an
   ages and casts a shadow. Avoid flags that read as a political statement today when a plain national flag says
   the same thing.
 - A claim the next line refutes: the pen strikes it on "But", then it slides out.
-- A number ("2,403 Americans"): type it on the memo and highlight it.
+- A number ("2,403 Americans"): type it on a small tag that slides in, and highlight it. Lay the tag in screen
+  space above the caption band. A line added at the bottom of a memo sank under the caption once the camera
+  settled, so check the last frame of the beat, not the frame where the line is typed.
 
 ### C6. Sound for the collage
 
