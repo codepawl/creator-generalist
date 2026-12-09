@@ -364,8 +364,10 @@ When the voice names a side, a winner, a number or a loss, put it on the page. A
 paper, Japan won" even though the claim turns out false: show the claim, then answer it.
 
 - A side or a country: the official flag of the period, exactly as specified, printed like every other sheet so it
-  tears, ages and casts a shadow (the Hinomaru is 2:3, a pure white field, a centred crimson disc of 3/5 the height,
-  #BC002D, and the US flag of 1941 and 1942 has 48 stars). Never draw on a national flag, never strike it through, and never
+  tears, ages and casts a shadow. Check which spec was in force in the story's year: the Hinomaru of 1870 to 1999
+  (Proclamation No. 57) is 7 high by 10 wide with a disc of 3/5 the height shifted 1/100 of the width toward the
+  hoist, while the centred 2:3 flag is the 1999 law's. A user caught the modern flag in a 1941 story. The Rising Sun
+  ensign was the navy's flag, never the national one. The US flag of 1941 and 1942 has 48 stars. Never draw on a national flag, never strike it through, and never
   invent a variant. A user rejected a struck-out flag as made-up and asked for the real flag. To answer a false claim,
   slide the flag out and show the evidence that refutes it.
 - Prefer an object to text. A user asked for as little text as possible and for objects that show the idea instead.
