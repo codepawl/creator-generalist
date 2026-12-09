@@ -317,30 +317,49 @@ action, still in the paper look:
   formation (3 planes, each trailing the leader by 0.1 to 0.2 s), nose along the heading, a slight bank, and a
   shadow offset of about 12 % of the plane width. A number ("353 planes") gets a second, wider wave of smaller
   planes. Keep the paths above the caption band.
-- Explosions: a cut-paper burst stuck on the ship in the photo: three jagged stars (orange, yellow, cream) with a
-  cream cut rim, a rough edge from `feTurbulence`, paper grain multiplied on top, and a drop shadow. It pops on with
-  an overshoot (`Easing.back`, 0.25 s), holds about 1 s and shrinks away. Smoke is torn grey paper puffs that rise,
-  drift with the wind and thin out. Step bursts and smoke on twos (12 fps), like stop-motion cut-outs. Planes
-  glide smoothly. Place bursts on hulls, not on smoke the photo already shows (read the photo first on a grid).
-- Size the burst on screen, not on the sheet: at least about 70 px wide on a 1080 frame. Bursts of 40 px with
-  many thin spikes read as clip-art stars. Use 7 or 8 chunky spikes and a cream rim about 9 % of the radius.
-  Smoke tone follows the photo: pale puffs on a dark photo, mid grey on a light one. Dark puffs on a dark photo
-  did not show at all.
-- One burst gets one blast sound at its frame; a run of bursts gets a run of different blasts.
+- Explosions tear the photo open where the ship is: a hole in the print with an irregular torn outline, a charred
+  dark inside, a thin cream fibre rim (`feTurbulence` displacement), and a few pointed flame tongues that rise from
+  the lower part of the hole and burn down to embers over about 2 s. Pieces of the photo itself (the print clipped to
+  wedges around the hole) fly out over 0.5 s, spin, drop a shadow, land and stay. Only one piece in six or seven
+  shows its cream back. A brief pale flash (under 0.1 s) and a soot gradient around the hole finish it.
+  A user rejected stuck-on bursts and asked for ships that tear the photo open at random spots, and Vox's own collage videos
+  show violence only with archival stills and red map marks, so the tear is this pack's own design.
+- The outline is the whole read. Corners that alternate long and short draw a star, and a frame check called it a
+  sticker. Use about 28 corners, each with its own reach (0.75 to 1.0 of the radius) plus a slow 3 and 5 lobe
+  wobble around the ring. Flames drawn as concentric star polygons read as a sunburst. Ellipses read as beads, and a
+  strong blur or a large displacement posterises them. Draw quadratic tongues of varied height.
+- Size the hole on screen: at least about 150 px across on a 1080 frame, larger on the hook. A 70 px hole read
+  as a sticker at preview size. Smoke is soft: torn grey puffs blurred by about 1.5 % of the radius, not flat
+  discs. Smoke tone follows the photo (pale on dark, mid grey on light). Step flames and smoke on twos (12 fps).
+- Read the photo on a grid first and put the hole on a hull, not on smoke the photo already shows.
+- A count of losses is a grid of small prints of the ship, not a typed list: eight battleship prints land in a fast
+  run, each tears in a chain 0.07 s apart, and the sunk ones heel over 30 degrees or more, drop, shrink by about
+  15 % and darken. A tilt of 15 degrees and a light tint read as "damaged", not "sinking".
+- One blast gets its own layered sound at its frame (C6).
 
 ### C5b. No empty meaningful moment
+
+The hook keeps a fast pace, and so does the rest of a Short: in the first 5 s something new lands or moves about
+every 0.4 to 0.6 s (planes cross, the photo tears twice, a portrait, a second photo, a pen ring). A user asked for
+a fast, dense run of animation and noted that a Short keeps it to the end.
 
 When the voice names a side, a winner, a number or a loss, put it on the page. A user asked for the flag on "on
 paper, Japan won" even though the claim turns out false: show the claim, then answer it.
 
-- A side or a country: a paper flag of the period (the 48-star US flag in 1941 and 1942, the Hinomaru at 7:10
-  with the disc set 1/100 toward the hoist). Draw it by script and print it like every other sheet, so it tears,
-  ages and casts a shadow. Avoid flags that read as a political statement today when a plain national flag says
-  the same thing.
-- A claim the next line refutes: the pen strikes it on "But", then it slides out.
-- A number ("2,403 Americans"): type it on a small tag that slides in, and highlight it. Lay the tag in screen
-  space above the caption band. A line added at the bottom of a memo sank under the caption once the camera
-  settled, so check the last frame of the beat, not the frame where the line is typed.
+- A side or a country: the official flag of the period, exactly as specified, printed like every other sheet so it
+  tears, ages and casts a shadow (the Hinomaru is 2:3, a pure white field, a centred crimson disc of 3/5 the height,
+  #BC002D, and the US flag of 1941 and 1942 has 48 stars). Never draw on a national flag, never strike it through, and never
+  invent a variant. A user rejected a struck-out flag as made-up and asked for the real flag. To answer a false claim,
+  slide the flag out and show the evidence that refutes it.
+- Prefer an object to text. A user asked for as little text as possible and for objects that show the idea instead.
+  Show a count as repeated prints, a delay as a tear-off calendar whose leaves fly off, a
+  verdict as a red rubber stamp that lands with an overshoot, a person as their portrait. Keep captions as the only
+  running text.
+- Real people fill gaps and carry the story: the commanders and the people the voice names, as public-domain
+  portraits from Wikimedia Commons, cut out as prints that slide in on their line. A solo portrait reads; a group
+  photo did not read as one person at 200 px. Desk props of the period (a fountain pen, a ruler) sit on the desk
+  layer and turn with it in a join, so they never slide on their own.
+- Keep every stamp, tag and calendar above the caption band in the last frame of its beat.
 
 ### C6. Sound for the collage
 
@@ -349,10 +368,16 @@ paper, Japan won" even though the claim turns out false: show the claim, then an
   long as the line, a pen strike gets a short pencil stroke, a highlight a marker squeak. Joins get a soft whoosh.
 - Build the cue list by script from the scene's own times (`openAt`, `typeAt`, `strikeAt`, join starts), never by
   ear, so a retimed beat moves its sound too.
-- Attack beats: a propeller pass for each formation that flies and a blast for each burst on screen, low-passed
-  enough to stay under the voice, but not so far that a phone loses it (a 900 Hz low-pass was flagged weak on
-  phone). Never a close explosion over the voice. The heavier blast goes on the biggest loss, and a run of strikes gets a run of far
-  blasts that grows.
+- Attack beats: a propeller pass for each formation that flies, and for each tear a layered blast: a sharp crack
+  that a phone can play (a fireworks bang has about 75 % of its energy above 200 Hz), a far rumble under it, a paper
+  rip for the tear, and only a little of a sub boom. A distant-bomb recording has almost nothing above 200 Hz:
+  played loud it flagged WEAK ON PHONE on every blast and ate the loudness budget, so keep it about 28 dB down.
+  A run of tears gets a run of cracks from different slices.
+- Background beds make the world: sea and gulls in the harbour, open sea under the route, radio hiss at the radar,
+  plane engines in the attack, fire after the hits, a working navy yard under the repair. Each bed starts and
+  stops with its shot, fades in and out over about 0.6 s, and goes in its own `bed` stem in `mix.json`, about 15 LU
+  under the voice. A user called the cue-only track too thin. Pick beds by file name and
+  the listen sheet, CC0 first (BigSoundBank via `fetch_bigsoundbank.py`).
 - Repeats of one recording take the next pitch step and a different slice of long recordings. Mix with
   design-sound `mix.py` and keep the voice first.
 
