@@ -378,11 +378,10 @@ action, still in the paper look:
   vignette, grain multiplied in and re-seeded on twos, and a few dust specks and the odd hair that live a few frames
   at random places. No gate weave and no exposure flicker: both read as shake. Show such looks side by side on the
   same seconds, since one dark-desk thumbnail hides the difference.
-- One blast gets its own layered sound at its frame (C6), each bomb a whistle, each tracer stream a burst of machine
-  gun fire and each flak burst a dull, low-passed gun shot. Use real recordings of each: a whistle synthesized by code
-  and gun fire built from pitched-up crack slices sounded fake to a user, who asked to drop them. Pick period-right
-  sources when you can (a Browning burst for the American defenders). The whistle is loud and long: 0.4 to 0.9 s,
-  ending on the blast, so it starts before the bomb is drawn, at about the voice level or louder. Blasts less than 0.5 s apart get short boom and rumble tails, and a
+- One blast gets its own layered sound at its frame (C6), each tracer stream a burst of machine gun fire and each
+  flak burst a dull, low-passed gun shot, all real recordings. Pick period-right sources when you can (a Browning
+  burst for the American defenders). A falling bomb gets no whistle: a user heard both a synthesized and a recorded
+  whistle as a cartoon. Give the drop only a light, low-passed rush of air under the voice, ending on the blast. Blasts less than 0.5 s apart get short boom and rumble tails, and a
   long engine or swarm rumble under them is high-passed at about 300 Hz. Otherwise the lows stack into one wash, and
   every cue after it is flagged weak on a phone.
 
