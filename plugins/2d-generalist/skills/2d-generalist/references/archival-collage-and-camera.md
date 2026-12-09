@@ -373,10 +373,11 @@ action, still in the paper look:
   brings back the grey blobs. Bombs, tears and smoke roots stay in print coordinates so they land on the hull. Use
   depth only in shots whose camera moves, and never add idle floating layers to a still hold. Check the first frame of
   each shot: a near layer at a 1.3 start zoom scales past 1.4 and can push sprites off the frame.
-- One blast gets its own layered sound at its frame (C6), each bomb a whistle, each tracer stream a fast run of small
-  gun cracks and each flak burst a dull, low-passed pop. The whistle is loud and long. A user asked for it big: 0.4 to
-  0.9 s, ending on the blast, so it starts before the bomb is drawn, gliding down from about 2.4 kHz to 1 kHz (a band a
-  phone plays) at about 4 to 11 dB over the voice. Blasts less than 0.5 s apart get short boom and rumble tails, and a
+- One blast gets its own layered sound at its frame (C6), each bomb a whistle, each tracer stream a burst of machine
+  gun fire and each flak burst a dull, low-passed gun shot. Use real recordings of each: a whistle synthesized by code
+  and gun fire built from pitched-up crack slices sounded fake to a user, who asked to drop them. Pick period-right
+  sources when you can (a Browning burst for the American defenders). The whistle is loud and long: 0.4 to 0.9 s,
+  ending on the blast, so it starts before the bomb is drawn, at about the voice level or louder. Blasts less than 0.5 s apart get short boom and rumble tails, and a
   long engine or swarm rumble under them is high-passed at about 300 Hz. Otherwise the lows stack into one wash, and
   every cue after it is flagged weak on a phone.
 
