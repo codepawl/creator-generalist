@@ -238,12 +238,18 @@ print and lay it over the chart as the camera arrives (look C).
 Vary the join too, and never use the same join twice in a row:
 
 - Cut: on a hard beat in the voice-over.
-- Lift: the old beat is swept off to an upper corner with a growing shadow while the next beat already lies on
-  the desk, 0.9 s. Lift the whole old sheet with its desk, not only its prints, or the next beat's prints pop
-  into the gaps between them.
-- Cover: the next beat slides up over the old one as a whole sheet, 0.65 s. A dark desk over a dark desk does not
-  read, so dim the old beat to about 55 % and give the new sheet a strong shadow along its top edge. The new
-  sheet must already carry its first print.
+The desk never moves in a lift or a cover: only paper does. A user saw the dark desk "fly with the transition"
+when the whole beat, desk and all, was lifted or slid. Draw one still desk, then both beats without their desks,
+and keep both beats moving for the whole join. Then no print of the next beat pops into a gap, and no print of the
+old beat is left on screen when the join ends. A lift or a cover keeps the desk of the beat before it.
+
+- Lift: the old prints are swept off to an upper corner with a growing shadow, and the next prints slide in under
+  them from the opposite lower corner, 0.9 s. The throw must take every corner of the old prints off screen.
+- Cover: the next prints slide up over the old ones, which are pushed up and out more slowly underneath, with a
+  shadow on the new prints' leading edge, 0.65 s. The new prints must already carry their first mark.
+- Start a join after the last mark of the old beat has been readable for at least 1 s. A typed line that left the
+  screen 0.8 s after it appeared read as "changed before I could look". Type the line earlier, on the word that
+  sets it up, and start the join on the next beat's first word, not before it.
 - Pan across the desk: the camera travels one frame width. Move a desk twice as wide (the desk plus a mirrored
   copy) together with both beats, so the grain moves with the prints, 1.2 s. The beat a pan brings in keeps the
   mirrored desk until its own end, or the grain flips when the join ends. Clip the old beat at its edge that faces
@@ -270,7 +276,8 @@ little on every drawing. Give a settled sheet the same life, very lightly (the o
 wobble with a sketchy-animation feel, 2026-12-09).
 
 - Displace the whole sheet with SVG `feTurbulence` (fractalNoise, `baseFrequency` about 0.018, 2 octaves) into
-  `feDisplacementMap`, at most 1.2 px. More reads as a broken lens, and ink lines start to shimmer.
+  `feDisplacementMap`, at most 1.2 px. More reads as a broken lens, and ink lines start to shimmer. Shown 0.6,
+  1.2 and 2.0 px at full size, the owner picked 1.2: alive, and not tiring to watch.
 - Step the noise seed on twos or threes (12 fps on a 30 fps cut), never every frame: drawn boil changes per
   drawing, and a per-frame change reads as video noise.
 - Boil only when nothing else moves. Ramp it in over about 0.35 s once the camera is under about 0.35 px per frame
@@ -302,6 +309,33 @@ An attack or any action beat gets one simple animated element, not a new scene, 
 - Write the layer as a pure function of the cut's time, so a join and the beat draw it alike. An SVG `<image>` does
   not hold a Remotion render the way `<Img>` does: wait for the file with `delayRender`, or early frames miss it.
 
+A small drift alone is not enough. A user asked why the planes did not fly and the ships did not explode when the
+voice said "the first planes dived in" and "hit all eight battleships". Every action the voice names gets visible
+action, still in the paper look:
+
+- Planes: crop the cut-out to its bounding box and fly copies across the frame in screen space, in a loose
+  formation (3 planes, each trailing the leader by 0.1 to 0.2 s), nose along the heading, a slight bank, and a
+  shadow offset of about 12 % of the plane width. A number ("353 planes") gets a second, wider wave of smaller
+  planes. Keep the paths above the caption band.
+- Explosions: a cut-paper burst stuck on the ship in the photo: three jagged stars (orange, yellow, cream) with a
+  cream cut rim, a rough edge from `feTurbulence`, paper grain multiplied on top, and a drop shadow. It pops on with
+  an overshoot (`Easing.back`, 0.25 s), holds about 1 s and shrinks away. Smoke is torn grey paper puffs that rise,
+  drift with the wind and thin out. Step bursts and smoke on twos (12 fps), like stop-motion cut-outs. Planes
+  glide smoothly. Place bursts on hulls, not on smoke the photo already shows (read the photo first on a grid).
+- One burst gets one blast sound at its frame; a run of bursts gets a run of different blasts.
+
+### C5b. No empty meaningful moment
+
+When the voice names a side, a winner, a number or a loss, put it on the page. A user asked for the flag on "on
+paper, Japan won" even though the claim turns out false: show the claim, then answer it.
+
+- A side or a country: a paper flag of the period (the 48-star US flag in 1941 and 1942, the Hinomaru at 7:10
+  with the disc set 1/100 toward the hoist). Draw it by script and print it like every other sheet, so it tears,
+  ages and casts a shadow. Avoid flags that read as a political statement today when a plain national flag says
+  the same thing.
+- A claim the next line refutes: the pen strikes it on "But", then it slides out.
+- A number ("2,403 Americans"): type it on the memo and highlight it.
+
 ### C6. Sound for the collage
 
 - Every visible paper event gets its own sound at its frame: a slide lands about 0.1 s after the sheet starts
@@ -309,8 +343,9 @@ An attack or any action beat gets one simple animated element, not a new scene, 
   long as the line, a pen strike gets a short pencil stroke, a highlight a marker squeak. Joins get a soft whoosh.
 - Build the cue list by script from the scene's own times (`openAt`, `typeAt`, `strikeAt`, join starts), never by
   ear, so a retimed beat moves its sound too.
-- Attack beats: a far propeller pass and muffled, low-passed bomb blasts under the photo that lands, never a close
-  explosion over the voice. The heavier blast goes on the biggest loss, and a run of strikes gets a run of far
+- Attack beats: a propeller pass for each formation that flies and a blast for each burst on screen, low-passed
+  enough to stay under the voice, but not so far that a phone loses it (a 900 Hz low-pass was flagged weak on
+  phone). Never a close explosion over the voice. The heavier blast goes on the biggest loss, and a run of strikes gets a run of far
   blasts that grows.
 - Repeats of one recording take the next pitch step and a different slice of long recordings. Mix with
   design-sound `mix.py` and keep the voice first.
