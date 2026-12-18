@@ -52,8 +52,7 @@ Reference: a strait-monitoring app drawn as white dots over terrain. Fits places
   in shadow. Water is a flat, matte plane a clear step darker than the dots (about `#87919b` under white `#f2f2f2` dots), with a sparse dot lattice; a light-grey plane hides white ships. Vehicles and buildings are matte white clay models (no
   textures, no colour) with real detail; wakes, trails and exhaust are particles of the same dots.
 - Rendering: under about 150k dots, parts that share one low-poly sphere geometry (8x6 segments), which Crucible
-  batches and culls as instances. Above that, Gaussian splats (Crucible `addons/gaussian-splats`) sized as round dots,
-  which occlude like geometry. Jitter each dot slightly so the grid does not moire. SSAO is what makes it read as 3D; add a light
+  batches and culls as instances. Above that, split the dots across several instanced batches. Jitter each dot slightly so the grid does not moire. SSAO is what makes it read as 3D; add a light
   bokeh depth of field (tilt-shift) and a soft overcast key light with long, faint shadows. No bloom.
 - Heights: a real DEM of the place (see `real-objects.md`, Terrain), resampled to the dot grid; exaggerate height
   1.5-3x when the land is low.
