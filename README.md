@@ -272,7 +272,7 @@ ChatGPT. The wordmark uses [Sora](https://fonts.google.com/specimen/Sora) (SIL O
     </picture>
   </a>
   <br>
-  <sub>Made by CodePawl, a 3D research company in Vietnam.</sub>
+  <sub>Made by CodePawl, a small AI engineering lab in Vietnam.</sub>
   <br>
   <sub>
     <a href="https://codepawl.com">Website</a> |
