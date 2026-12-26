@@ -12,10 +12,10 @@
 </p>
 
 <p align="center">
-  <a href="#install">Install</a> ·
-  <a href="#the-skills">Skills</a> ·
-  <a href="#one-prompt-one-result">Examples</a> ·
-  <a href="https://crucible.codepawl.com">Crucible</a> ·
+  <a href="#install">Install</a> |
+  <a href="#the-skills">Skills</a> |
+  <a href="#one-prompt-one-result">Examples</a> |
+  <a href="https://crucible.codepawl.com">Crucible</a> |
   <a href="https://github.com/codepawl/creator-generalist/issues">Issues</a>
 </p>
 
