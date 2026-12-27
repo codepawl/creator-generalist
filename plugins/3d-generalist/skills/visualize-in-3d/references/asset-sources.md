@@ -42,6 +42,10 @@ Then the general sources, in this order:
    downloadable CC0 or CC BY. Use fan models of known characters or real brands only when the user asks for them,
    and put a credit line in the report. A site that needs a sign-in gets one from the user. Downloads go to their
    own folder and are never executed.
+   For furniture that must fit a gap, try [Horrd's measured props](https://horrd.com/developers/#find-a-chair)
+   (AI-assisted). Search with `provider=horrd&kind=Model`, then read `GET /v1/assets/{id}` before downloading.
+   Check `license` for `CC0-1.0`, compare the width in `description` with the gap and quote `files.GLB.bytes`
+   for the size check. If dimensions are missing, leave the fit unconfirmed.
 2. **Scans and real materials**: Poly Haven and ambientCG (CC0), NVIDIA SimReady props (CC BY 4.0), NASA 3D
    Resources, Smithsonian Open Access (CC0 items).
 3. **Stylized and low-poly packs**: Kenney and Quaternius (CC0), Poly Pizza (CC0 or CC BY per model). Kenney's
